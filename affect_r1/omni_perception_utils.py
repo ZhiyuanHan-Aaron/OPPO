@@ -1,10 +1,9 @@
-# Copyright 2025 - PAPO for OPPO
-# Perception-Aware Policy Optimization utilities for multimodal (audio + video) models
+# Omni-Perception Loss utilities for OPPO multimodal models.
 #
-# The launcher selects one of three PAPO variants:
+# The launcher selects one of three masking variants:
 #   V0: Mask both audio and video simultaneously
 #   V1: Mask audio and video separately (dual-stream)
-#   V2: Matrix-guided fine-grained PAPO (uses similarity matrices from Stage 2)
+#   V2: Apply the loss only to evidence-routed modality tokens
 
 import torch
 import torch.nn.functional as F
@@ -12,11 +11,11 @@ from typing import Dict, Tuple, List, Any
 from enum import Enum
 
 
-class PAPOVersion(str, Enum):
-    """PAPO version enum"""
+class OmniPerceptionVersion(str, Enum):
+    """Available Omni-Perception Loss variants."""
     V0 = "v0"  # Mask both audio and video simultaneously
     V1 = "v1"  # Mask audio and video separately
-    V2 = "v2"  # Matrix-guided fine-grained PAPO
+    V2 = "v2"  # Evidence-routed modality-token loss
 
 
 # ========================== Multimodal Input Keys ==========================
@@ -199,7 +198,7 @@ def compute_kl_divergence(
     log_probs: torch.Tensor,
     log_probs_masked: torch.Tensor,
 ) -> torch.Tensor:
-    """Compute the standard PAPO log-probability divergence."""
+    """Compute the standard Omni-Perception log-probability divergence."""
     log_probs = log_probs.float()
     log_probs_masked = log_probs_masked.float()
     return log_probs - log_probs_masked
@@ -224,7 +223,7 @@ def compute_entropy_loss(log_probs: torch.Tensor, mask: torch.Tensor) -> torch.T
     return torch.tensor(0.0, device=log_probs.device, dtype=log_probs.dtype)
 
 
-def compute_papo_loss_v0(
+def compute_omni_perception_loss_v0(
     log_probs_full: torch.Tensor,
     log_probs_masked: torch.Tensor,
     completion_mask: torch.Tensor,
@@ -232,7 +231,7 @@ def compute_papo_loss_v0(
     entropy_coef: float = 0.03,
 ) -> Tuple[torch.Tensor, Dict[str, float]]:
     """
-    Compute PAPO loss for V0 (both modalities masked together).
+    Compute Omni-Perception loss for V0 (both modalities masked together).
     
     Loss = -kl_coef * KL(full || masked) + entropy_coef * (H_full + H_masked)
     
@@ -259,26 +258,26 @@ def compute_papo_loss_v0(
     kl_term = -kl_coef * kl_loss  # This is what we subtract from loss (maximize KL)
     entropy_term = entropy_coef * entropy_total  # Entropy regularization
     
-    # Final PAPO loss: maximize KL (negative sign) + entropy regularization
+    # Final Omni-Perception loss: maximize KL (negative sign) + entropy regularization
     loss = kl_term + entropy_term
     
     metrics = {
         # KL loss (higher = model relies more on multimodal info)
-        "papo/kl_loss": kl_loss.detach().item(),
+        "omni_perception/kl_loss": kl_loss.detach().item(),
         # Entropy losses
-        "papo/entropy_full": entropy_full.detach().item(),
-        "papo/entropy_masked": entropy_masked.detach().item(),
-        "papo/entropy_total": entropy_total.detach().item(),
+        "omni_perception/entropy_full": entropy_full.detach().item(),
+        "omni_perception/entropy_masked": entropy_masked.detach().item(),
+        "omni_perception/entropy_total": entropy_total.detach().item(),
         # Loss components
-        "papo/kl_term": kl_term.detach().item(),
-        "papo/entropy_term": entropy_term.detach().item(),
-        "papo/loss": loss.detach().item(),
+        "omni_perception/kl_term": kl_term.detach().item(),
+        "omni_perception/entropy_term": entropy_term.detach().item(),
+        "omni_perception/loss": loss.detach().item(),
     }
     
     return loss, metrics
 
 
-def compute_papo_loss_v1(
+def compute_omni_perception_loss_v1(
     log_probs_full: torch.Tensor,
     log_probs_no_v: torch.Tensor,
     log_probs_no_a: torch.Tensor,
@@ -287,7 +286,7 @@ def compute_papo_loss_v1(
     entropy_coef: float = 0.03,
 ) -> Tuple[torch.Tensor, Dict[str, float]]:
     """
-    Compute PAPO loss for V1 (separate visual and audio masking).
+    Compute Omni-Perception loss for V1 (separate visual and audio masking).
     
     Loss = -kl_coef * (KL_v + KL_a) + entropy_coef * (H_full + H_no_v + H_no_a)
     
@@ -320,31 +319,31 @@ def compute_papo_loss_v1(
     kl_term = -kl_coef * kl_total  # This is what we subtract from loss (maximize KL)
     entropy_term = entropy_coef * entropy_total  # Entropy regularization
     
-    # Final PAPO loss
+    # Final Omni-Perception loss
     loss = kl_term + entropy_term
     
     metrics = {
         # KL losses (higher = model relies more on multimodal info)
-        "papo/kl_v_loss": kl_v_loss.detach().item(),
-        "papo/kl_a_loss": kl_a_loss.detach().item(),
-        "papo/kl_total": kl_total.detach().item(),
+        "omni_perception/kl_v_loss": kl_v_loss.detach().item(),
+        "omni_perception/kl_a_loss": kl_a_loss.detach().item(),
+        "omni_perception/kl_total": kl_total.detach().item(),
         # Entropy losses
-        "papo/entropy_full": entropy_full.detach().item(),
-        "papo/entropy_no_v": entropy_no_v.detach().item(),
-        "papo/entropy_no_a": entropy_no_a.detach().item(),
-        "papo/entropy_total": entropy_total.detach().item(),
+        "omni_perception/entropy_full": entropy_full.detach().item(),
+        "omni_perception/entropy_no_v": entropy_no_v.detach().item(),
+        "omni_perception/entropy_no_a": entropy_no_a.detach().item(),
+        "omni_perception/entropy_total": entropy_total.detach().item(),
         # Loss components
-        "papo/kl_term": kl_term.detach().item(),
-        "papo/entropy_term": entropy_term.detach().item(),
-        "papo/loss": loss.detach().item(),
+        "omni_perception/kl_term": kl_term.detach().item(),
+        "omni_perception/entropy_term": entropy_term.detach().item(),
+        "omni_perception/loss": loss.detach().item(),
     }
     
     return loss, metrics
 
 
-# ========================== V2: Matrix-Guided Fine-Grained PAPO ==========================
+# ========================== V2: Matrix-Guided Fine-Grained Omni-Perception ==========================
 
-def compute_papo_loss_v2(
+def compute_omni_perception_loss_v2(
     log_probs_full: torch.Tensor,
     log_probs_no_v: torch.Tensor,
     log_probs_no_a: torch.Tensor,
@@ -355,7 +354,7 @@ def compute_papo_loss_v2(
     entropy_coef: float = 0.03,
 ) -> Tuple[torch.Tensor, Dict[str, float]]:
     """
-    Compute PAPO loss for V2 (matrix-guided fine-grained).
+    Compute Omni-Perception loss for V2 (matrix-guided fine-grained).
     
     Only compute KL for tokens that are routed to the corresponding modality:
     - KL_v only for Visual tokens
@@ -403,27 +402,27 @@ def compute_papo_loss_v2(
     kl_term = -kl_coef * kl_total  # This is what we subtract from loss (maximize KL)
     entropy_term = entropy_coef * entropy_total  # Entropy regularization
     
-    # Final PAPO loss
+    # Final Omni-Perception loss
     loss = kl_term + entropy_term
     
     metrics = {
         # KL losses (higher = model relies more on multimodal info, which is good)
-        "papo/kl_v_loss": kl_v_loss.detach().item(),
-        "papo/kl_a_loss": kl_a_loss.detach().item(),
-        "papo/kl_total": kl_total.detach().item(),
+        "omni_perception/kl_v_loss": kl_v_loss.detach().item(),
+        "omni_perception/kl_a_loss": kl_a_loss.detach().item(),
+        "omni_perception/kl_total": kl_total.detach().item(),
         # Token routing stats
-        "papo/visual_tokens": visual_tokens.detach().item(),
-        "papo/audio_tokens": audio_tokens.detach().item(),
-        "papo/neutral_ratio": (1 - (visual_mask_combined + audio_mask_combined).sum() / completion_mask.sum().clamp(min=1)).detach().item(),
+        "omni_perception/visual_tokens": visual_tokens.detach().item(),
+        "omni_perception/audio_tokens": audio_tokens.detach().item(),
+        "omni_perception/neutral_ratio": (1 - (visual_mask_combined + audio_mask_combined).sum() / completion_mask.sum().clamp(min=1)).detach().item(),
         # Entropy losses (for exploration)
-        "papo/entropy_full": entropy_full.detach().item(),
-        "papo/entropy_no_v": entropy_no_v.detach().item(),
-        "papo/entropy_no_a": entropy_no_a.detach().item(),
-        "papo/entropy_total": entropy_total.detach().item(),
+        "omni_perception/entropy_full": entropy_full.detach().item(),
+        "omni_perception/entropy_no_v": entropy_no_v.detach().item(),
+        "omni_perception/entropy_no_a": entropy_no_a.detach().item(),
+        "omni_perception/entropy_total": entropy_total.detach().item(),
         # Loss components
-        "papo/kl_term": kl_term.detach().item(),  # -kl_coef * kl_total
-        "papo/entropy_term": entropy_term.detach().item(),  # entropy_coef * entropy_total
-        "papo/loss": loss.detach().item(),  # Total PAPO loss added to main loss
+        "omni_perception/kl_term": kl_term.detach().item(),  # -kl_coef * kl_total
+        "omni_perception/entropy_term": entropy_term.detach().item(),  # entropy_coef * entropy_total
+        "omni_perception/loss": loss.detach().item(),  # Total Omni-Perception loss added to main loss
     }
     
     return loss, metrics
@@ -431,29 +430,25 @@ def compute_papo_loss_v2(
 
 # ========================== Configuration ==========================
 
-class PAPOConfig:
-    """Configuration for PAPO algorithm
-    
-    Default values are aligned with original PAPO paper:
-    - kl_coef: 0.001 (1e-3) - KL coefficient for perception loss
-    - entropy_coef: 0.03 - Double entropy regularization coefficient
-    - mask_ratio: 0.6 - Original PAPO uses 60% blackening probability
-    - use_noise: False - Original PAPO sets patches to zeros (black)
+class OmniPerceptionConfig:
+    """Configuration for Omni-Perception Loss.
+
+    The release launcher overrides these fallback values with the OPPO recipe.
     """
     
     def __init__(
         self,
         enabled: bool = False,
         version: str = "v1",
-        mask_ratio: float = 0.9,       # Original PAPO: black_prob=0.6
-        use_noise: bool = False,        # Original PAPO: sets to 0 (black), not noise
-        kl_coef: float = 0.001,         # Original PAPO: kl_prcp_coef = 1e-3
-        entropy_coef: float = 0.03,     # Original PAPO: aug_entropy_loss_coef = 0.03
+        mask_ratio: float = 0.9,
+        use_noise: bool = False,
+        kl_coef: float = 0.001,
+        entropy_coef: float = 0.03,
         # V2 specific
         routing_threshold: float = 0.5,
     ):
         self.enabled = enabled
-        self.version = PAPOVersion(version)
+        self.version = OmniPerceptionVersion(version)
         self.mask_ratio = mask_ratio
         self.use_noise = use_noise
         self.kl_coef = kl_coef
@@ -462,12 +457,12 @@ class PAPOConfig:
     
     def __repr__(self):
         return (
-            f"PAPOConfig(enabled={self.enabled}, version={self.version.value}, "
+            f"OmniPerceptionConfig(enabled={self.enabled}, version={self.version.value}, "
             f"mask_ratio={self.mask_ratio}, kl_coef={self.kl_coef}, "
             f"entropy_coef={self.entropy_coef})"
         )
     
     @classmethod
-    def from_dict(cls, config_dict: Dict[str, Any]) -> "PAPOConfig":
+    def from_dict(cls, config_dict: Dict[str, Any]) -> "OmniPerceptionConfig":
         """Create config from dictionary."""
         return cls(**{k: v for k, v in config_dict.items() if k in cls.__init__.__code__.co_varnames})

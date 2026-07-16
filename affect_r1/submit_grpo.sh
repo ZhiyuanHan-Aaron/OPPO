@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# OPPO: GRPO with Perception-Aware Policy Optimization (PAPO).
+# OPPO: GRPO with Omni-Perception Reward and Omni-Perception Loss.
 # RUN_MODE=local executes torchrun directly; RUN_MODE=cluster submits through sco.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,7 +13,7 @@ TRAIN_DATA="${TRAIN_DATA:-${SCRIPT_DIR}/data/rl_with_extracted_clues_fixed.jsonl
 
 RUN_MODE="${RUN_MODE:-local}"
 DRY_RUN="${DRY_RUN:-0}"
-RUN_NAME="${RUN_NAME:-oppo_grpo_papo_v2}"
+RUN_NAME="${RUN_NAME:-oppo_grpo}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-${PROJECT_ROOT}/outputs}"
 OUTPUT_DIR="${OUTPUT_DIR:-${OUTPUT_ROOT}/${RUN_NAME}}"
 DATA_CONFIG="${DATA_CONFIG:-${SCRIPT_DIR}/data/rl_config.yaml}"
@@ -25,13 +25,13 @@ MASTER_ADDR="${MASTER_ADDR:-127.0.0.1}"
 MASTER_PORT="${MASTER_PORT:-16666}"
 NODE_RANK="${NODE_RANK:-${RANK:-0}}"
 
-PAPO_ENABLED="${PAPO_ENABLED:-true}"
-PAPO_VERSION="${PAPO_VERSION:-v2}"
-PAPO_MASK_RATIO="${PAPO_MASK_RATIO:-0.7}"
-PAPO_KL_COEF="${PAPO_KL_COEF:-8e-3}"
-PAPO_ENTROPY_COEF="${PAPO_ENTROPY_COEF:-0.0}"
-PAPO_USE_NOISE="${PAPO_USE_NOISE:-false}"
-PAPO_ROUTING_THRESHOLD="${PAPO_ROUTING_THRESHOLD:-0.5}"
+OMNI_PERCEPTION_ENABLED="${OMNI_PERCEPTION_ENABLED:-true}"
+OMNI_PERCEPTION_VERSION="${OMNI_PERCEPTION_VERSION:-v2}"
+OMNI_PERCEPTION_MASK_RATIO="${OMNI_PERCEPTION_MASK_RATIO:-0.7}"
+OMNI_PERCEPTION_KL_COEF="${OMNI_PERCEPTION_KL_COEF:-8e-3}"
+OMNI_PERCEPTION_ENTROPY_COEF="${OMNI_PERCEPTION_ENTROPY_COEF:-0.0}"
+OMNI_PERCEPTION_USE_NOISE="${OMNI_PERCEPTION_USE_NOISE:-false}"
+OMNI_PERCEPTION_ROUTING_THRESHOLD="${OMNI_PERCEPTION_ROUTING_THRESHOLD:-0.5}"
 
 RUBRIC_EMBEDDER_PATH="${RUBRIC_EMBEDDER_PATH:-Qwen/Qwen3-Embedding-0.6B}"
 RUBRIC_EMB_PATH="${RUBRIC_EMB_PATH:-${SCRIPT_DIR}/data/rl_rubric_embeddings.pt}"
@@ -90,13 +90,13 @@ TRAIN_ARGS=(
     --save_only_model false
     --max_grad_norm 1.0
     --dataloader_num_workers 16
-    --papo_enabled "${PAPO_ENABLED}"
-    --papo_version "${PAPO_VERSION}"
-    --papo_mask_ratio "${PAPO_MASK_RATIO}"
-    --papo_kl_coef "${PAPO_KL_COEF}"
-    --papo_entropy_coef "${PAPO_ENTROPY_COEF}"
-    --papo_use_noise "${PAPO_USE_NOISE}"
-    --papo_routing_threshold "${PAPO_ROUTING_THRESHOLD}"
+    --omni_perception_enabled "${OMNI_PERCEPTION_ENABLED}"
+    --omni_perception_version "${OMNI_PERCEPTION_VERSION}"
+    --omni_perception_mask_ratio "${OMNI_PERCEPTION_MASK_RATIO}"
+    --omni_perception_kl_coef "${OMNI_PERCEPTION_KL_COEF}"
+    --omni_perception_entropy_coef "${OMNI_PERCEPTION_ENTROPY_COEF}"
+    --omni_perception_use_noise "${OMNI_PERCEPTION_USE_NOISE}"
+    --omni_perception_routing_threshold "${OMNI_PERCEPTION_ROUTING_THRESHOLD}"
 )
 
 print_command() {
@@ -161,7 +161,7 @@ submit_cluster() {
         --training-framework pytorch \
         --worker-spec "${WORKER_SPEC}" \
         --worker-nodes "${NUM_NODES}" \
-        --job-name "${JOB_NAME:-oppo-grpo-papo}" \
+        --job-name "${JOB_NAME:-oppo-grpo}" \
         --command "${remote_command}"
 }
 

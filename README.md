@@ -61,12 +61,12 @@ bash affect_r1/submit_sft_fixed.sh
 
 ## Reinforcement Learning
 
-The OPPO reinforcement-learning entry point is `affect_r1/submit_grpo_papo.sh`:
+The OPPO reinforcement-learning entry point is `affect_r1/submit_grpo.sh`:
 
 ```bash
 SFT_MODEL_PATH="$PWD/outputs/oppo_sft" \
 OUTPUT_DIR="$PWD/outputs/oppo_rl" \
-bash affect_r1/submit_grpo_papo.sh
+bash affect_r1/submit_grpo.sh
 ```
 
 The launcher selects the released RL JSONL and clue embeddings by default. When using rebased copies, pass absolute `TRAIN_DATA` and `RUBRIC_EMB_PATH` paths. Set `DRY_RUN=1` to print the training command without launching it.
@@ -74,7 +74,7 @@ The launcher selects the released RL JSONL and clue embeddings by default. When 
 The main method parameters added by the launcher map to the implementation as follows:
 
 - **Omni-Perception Reward:** `--reward_funcs` and `--reward_weights` select and weight the cue-coverage reward; `RUBRIC_EMBEDDER_PATH` and `RUBRIC_EMB_PATH` select its encoder and precomputed clue embeddings. The reward is implemented in `affect_r1/affect_reward.py`.
-- **Omni-Perception Loss:** `PAPO_ENABLED`, `PAPO_MASK_RATIO`, `PAPO_KL_COEF`, and `PAPO_ROUTING_THRESHOLD` control whether the loss is enabled, the masking ratio, loss weight, and evidence-routing threshold. They are passed to the legacy-compatible `--papo_*` arguments in `src/open-r1-multimodal/src/open_r1/grpo_qwenomni.py`; the loss is applied in `src/open-r1-multimodal/src/open_r1/trainer/grpo_trainer.py`.
+- **Omni-Perception Loss:** `OMNI_PERCEPTION_ENABLED`, `OMNI_PERCEPTION_MASK_RATIO`, `OMNI_PERCEPTION_KL_COEF`, and `OMNI_PERCEPTION_ROUTING_THRESHOLD` control whether the loss is enabled, the masking ratio, loss weight, and evidence-routing threshold. They are passed to the `--omni_perception_*` arguments in `src/open-r1-multimodal/src/open_r1/grpo_qwenomni.py`; the loss is applied in `src/open-r1-multimodal/src/open_r1/trainer/grpo_trainer.py`.
 
 Multi-node and cluster settings can be supplied through the environment variables documented in the launch script.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrite media-path keys in a PAPO rubric embedding database."""
+"""Rewrite media-path keys in an OPPO clue-embedding database."""
 
 from __future__ import annotations
 

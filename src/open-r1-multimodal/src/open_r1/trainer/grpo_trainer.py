@@ -67,29 +67,29 @@ if is_wandb_available():
 
 from open_r1.vlm_modules.vlm_module import VLMBaseModule
 
-# Ensure the local PAPO package is importable under torchrun.
+# Ensure the local OPPO utilities are importable under torchrun.
 import sys
 import os as _os
 _affect_r1_parent = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), "../../../../.."))
 if _affect_r1_parent not in sys.path:
     sys.path.insert(0, _affect_r1_parent)
 
-# PAPO (Perception-Aware Policy Optimization) support
+# Omni-Perception Loss support
 try:
-    from affect_r1.papo_utils import (
-        PAPOConfig,
-        PAPOVersion,
+    from affect_r1.omni_perception_utils import (
+        OmniPerceptionConfig,
+        OmniPerceptionVersion,
         mask_all_multimodal,
         mask_visual_inputs,
         mask_audio_inputs,
-        compute_papo_loss_v0,
-        compute_papo_loss_v1,
-        compute_papo_loss_v2,
+        compute_omni_perception_loss_v0,
+        compute_omni_perception_loss_v1,
+        compute_omni_perception_loss_v2,
     )
-    PAPO_AVAILABLE = True
+    OMNI_PERCEPTION_AVAILABLE = True
 except ImportError:
-    PAPO_AVAILABLE = False
-    PAPOConfig = None
+    OMNI_PERCEPTION_AVAILABLE = False
+    OmniPerceptionConfig = None
 
 # What we call a reward function is a callable that takes a list of prompts and completions and returns a list of
 # rewards. When it's a string, it's a model ID, so it's loaded as a pretrained model.
@@ -557,28 +557,27 @@ class VLMGRPOTrainer(Trainer):
             if isinstance(reward_func, PreTrainedModel):
                 self.reward_funcs[i] = self.accelerator.prepare_model(reward_func, evaluation_mode=True)
 
-        # Initialize PAPO (Perception-Aware Policy Optimization)
-        # Get PAPO config from args (set by grpo_qwenomni.py or config file)
-        papo_config = getattr(args, 'papo_config', {})
-        self.use_papo = papo_config.get('enabled', False) if papo_config else False
+        # Initialize Omni-Perception Loss from the launcher configuration.
+        omni_perception_config = getattr(args, 'omni_perception_config', {})
+        self.use_omni_perception = omni_perception_config.get('enabled', False) if omni_perception_config else False
         
-        print(f"[PAPO DEBUG] papo_config: {papo_config}")
-        print(f"[PAPO DEBUG] use_papo: {self.use_papo}")
-        print(f"[PAPO DEBUG] PAPO_AVAILABLE: {PAPO_AVAILABLE}")
+        print(f"[Omni-Perception DEBUG] omni_perception_config: {omni_perception_config}")
+        print(f"[Omni-Perception DEBUG] use_omni_perception: {self.use_omni_perception}")
+        print(f"[Omni-Perception DEBUG] OMNI_PERCEPTION_AVAILABLE: {OMNI_PERCEPTION_AVAILABLE}")
         
-        if self.use_papo:
-            if not PAPO_AVAILABLE:
+        if self.use_omni_perception:
+            if not OMNI_PERCEPTION_AVAILABLE:
                 warnings.warn(
-                    "PAPO is enabled but papo_utils module is not available. "
-                    "Please ensure affect_r1.papo_utils is in PYTHONPATH."
+                    "Omni-Perception is enabled but omni_perception_utils module is not available. "
+                    "Please ensure affect_r1.omni_perception_utils is in PYTHONPATH."
                 )
-                self.use_papo = False
-                self.papo_config = None
+                self.use_omni_perception = False
+                self.omni_perception_config = None
             else:
-                self.papo_config = PAPOConfig.from_dict(papo_config)
-                print(f"[PAPO] Initialized: {self.papo_config}")
+                self.omni_perception_config = OmniPerceptionConfig.from_dict(omni_perception_config)
+                print(f"[Omni-Perception] Initialized: {self.omni_perception_config}")
         else:
-            self.papo_config = None
+            self.omni_perception_config = None
 
     def _enable_gradient_checkpointing(self, model: PreTrainedModel, args: GRPOConfig) -> PreTrainedModel:
         """Enables gradient checkpointing for the model."""
@@ -843,8 +842,8 @@ class VLMGRPOTrainer(Trainer):
 
         rewards_per_func = torch.zeros(len(prompts), len(self.reward_funcs), device=device)
         
-        # For PAPO V2: collect similarity matrices from reward functions
-        papo_v2_sim_results = None
+        # For Omni-Perception V2: collect similarity matrices from reward functions
+        omni_perception_sim_results = None
         
         for i, (reward_func, reward_processing_class) in enumerate(
             zip(self.reward_funcs, self.reward_processing_classes)
@@ -872,7 +871,7 @@ class VLMGRPOTrainer(Trainer):
                 
                 output_reward_func = reward_func(prompts=prompts, completions=completions, **reward_kwargs)
                 
-                # Check if reward function returned similarity matrices (for PAPO V2)
+                # Check if reward function returned similarity matrices (for Omni-Perception V2)
                 # rubric_perc_reward_with_matrices returns (rewards, extra)
                 # where extra can be a list (sim_results) or dict {"sim_results": [...], "aux_metrics": {...}}
                 if isinstance(output_reward_func, tuple) and len(output_reward_func) == 2:
@@ -883,17 +882,17 @@ class VLMGRPOTrainer(Trainer):
                         sim_results = extra
                     else:
                         sim_results = None
-                    # Store sim_results for PAPO V2 (only from the perception reward)
+                    # Store sim_results for Omni-Perception V2 (only from the perception reward)
                     if (
                         sim_results is not None
-                        and self.use_papo
-                        and self.papo_config
-                        and self.papo_config.version == PAPOVersion.V2
+                        and self.use_omni_perception
+                        and self.omni_perception_config
+                        and self.omni_perception_config.version == OmniPerceptionVersion.V2
                     ):
                         func_name = reward_func.__name__
                         if 'perc' in func_name.lower() or 'perception' in func_name.lower():
-                            papo_v2_sim_results = sim_results
-                            print(f"[PAPO V2] Captured similarity matrices from {func_name}, count: {len(sim_results)}")
+                            omni_perception_sim_results = sim_results
+                            print(f"[Omni-Perception V2] Captured similarity matrices from {func_name}, count: {len(sim_results)}")
                 
                 output_reward_func = [reward if reward is not None else torch.nan for reward in output_reward_func]
                 rewards_per_func[:, i] = torch.tensor(output_reward_func, dtype=torch.float32, device=device)
@@ -998,95 +997,95 @@ class VLMGRPOTrainer(Trainer):
                 #     df = pd.DataFrame(table)
                 #     wandb.log({"completions": wandb.Table(dataframe=df)})
 
-        # ===================== PAPO: Compute masked forward passes =====================
-        papo_data = {}
-        if self.use_papo and self.papo_config is not None:
+        # ===================== Omni-Perception: Compute masked forward passes =====================
+        omni_perception_data = {}
+        if self.use_omni_perception and self.omni_perception_config is not None:
             try:
                 with torch.no_grad():
                     prompt_length = prompt_ids.size(1)
                     
-                    if self.papo_config.version == PAPOVersion.V0:
+                    if self.omni_perception_config.version == OmniPerceptionVersion.V0:
                         masked_inputs = mask_all_multimodal(
                             multimodal_inputs,
-                            mask_ratio=self.papo_config.mask_ratio,
-                            noise=self.papo_config.use_noise,
+                            mask_ratio=self.omni_perception_config.mask_ratio,
+                            noise=self.omni_perception_config.use_noise,
                         )
                         masked_per_token_logps = self._get_per_token_logps(
                             self.model, prompt_completion_ids, attention_mask, **masked_inputs
                         )
-                        papo_data["masked_per_token_logps"] = masked_per_token_logps[:, prompt_length - 1:]
+                        omni_perception_data["masked_per_token_logps"] = masked_per_token_logps[:, prompt_length - 1:]
 
-                    elif self.papo_config.version == PAPOVersion.V1:
+                    elif self.omni_perception_config.version == OmniPerceptionVersion.V1:
                         no_v_inputs = mask_visual_inputs(
                             multimodal_inputs,
-                            mask_ratio=self.papo_config.mask_ratio,
-                            noise=self.papo_config.use_noise,
+                            mask_ratio=self.omni_perception_config.mask_ratio,
+                            noise=self.omni_perception_config.use_noise,
                         )
                         no_v_per_token_logps = self._get_per_token_logps(
                             self.model, prompt_completion_ids, attention_mask, **no_v_inputs
                         )
-                        papo_data["no_v_per_token_logps"] = no_v_per_token_logps[:, prompt_length - 1:]
+                        omni_perception_data["no_v_per_token_logps"] = no_v_per_token_logps[:, prompt_length - 1:]
 
                         no_a_inputs = mask_audio_inputs(
                             multimodal_inputs,
-                            mask_ratio=self.papo_config.mask_ratio,
-                            noise=self.papo_config.use_noise,
+                            mask_ratio=self.omni_perception_config.mask_ratio,
+                            noise=self.omni_perception_config.use_noise,
                         )
                         no_a_per_token_logps = self._get_per_token_logps(
                             self.model, prompt_completion_ids, attention_mask, **no_a_inputs
                         )
-                        papo_data["no_a_per_token_logps"] = no_a_per_token_logps[:, prompt_length - 1:]
+                        omni_perception_data["no_a_per_token_logps"] = no_a_per_token_logps[:, prompt_length - 1:]
 
-                    elif self.papo_config.version == PAPOVersion.V2:
-                        # V2: Matrix-guided fine-grained PAPO
+                    elif self.omni_perception_config.version == OmniPerceptionVersion.V2:
+                        # V2: Matrix-guided fine-grained Omni-Perception
                         # Compute visual- and audio-masked log probabilities.
                         no_v_inputs = mask_visual_inputs(
                             multimodal_inputs,
-                            mask_ratio=self.papo_config.mask_ratio,
-                            noise=self.papo_config.use_noise
+                            mask_ratio=self.omni_perception_config.mask_ratio,
+                            noise=self.omni_perception_config.use_noise
                         )
                         no_v_per_token_logps = self._get_per_token_logps(
                             self.model, prompt_completion_ids, attention_mask, **no_v_inputs
                         )
                         no_v_per_token_logps = no_v_per_token_logps[:, prompt_length - 1:]
-                        papo_data["no_v_per_token_logps"] = no_v_per_token_logps
+                        omni_perception_data["no_v_per_token_logps"] = no_v_per_token_logps
                         
                         no_a_inputs = mask_audio_inputs(
                             multimodal_inputs,
-                            mask_ratio=self.papo_config.mask_ratio,
-                            noise=self.papo_config.use_noise
+                            mask_ratio=self.omni_perception_config.mask_ratio,
+                            noise=self.omni_perception_config.use_noise
                         )
                         no_a_per_token_logps = self._get_per_token_logps(
                             self.model, prompt_completion_ids, attention_mask, **no_a_inputs
                         )
                         no_a_per_token_logps = no_a_per_token_logps[:, prompt_length - 1:]
-                        papo_data["no_a_per_token_logps"] = no_a_per_token_logps
+                        omni_perception_data["no_a_per_token_logps"] = no_a_per_token_logps
                         
                         # V2 routing masks will be computed in compute_loss using sim_matrices from reward
                         # For now, store completions for sentence extraction
-                        papo_data["completions_text"] = completions_text
-                        print(f"[PAPO V2] Computed no_v and no_a logps (routing masks will be in compute_loss)")
+                        omni_perception_data["completions_text"] = completions_text
+                        print(f"[Omni-Perception V2] Computed no_v and no_a logps (routing masks will be in compute_loss)")
                         
             except Exception as e:
                 import traceback
-                print(f"[PAPO ERROR] Failed to compute masked logps: {e}")
+                print(f"[Omni-Perception ERROR] Failed to compute masked logps: {e}")
                 traceback.print_exc()
-                papo_data = {}
-        # ===================== END PAPO =====================
+                omni_perception_data = {}
+        # ===================== END Omni-Perception =====================
         
-        # ===================== PAPO V2: Convert sim_results to token masks =====================
+        # ===================== Omni-Perception V2: Convert sim_results to token masks =====================
         sim_matrices = {}
-        if self.use_papo and self.papo_config and self.papo_config.version == PAPOVersion.V2:
-            if papo_v2_sim_results is not None and len(papo_v2_sim_results) > 0:
+        if self.use_omni_perception and self.omni_perception_config and self.omni_perception_config.version == OmniPerceptionVersion.V2:
+            if omni_perception_sim_results is not None and len(omni_perception_sim_results) > 0:
                 try:
                     # Import the conversion function from affect_reward
                     from affect_reward import compute_modality_token_masks
                     
                     token_masks_dict = compute_modality_token_masks(
-                        sim_results=papo_v2_sim_results,
+                        sim_results=omni_perception_sim_results,
                         completion_ids=completion_ids,
                         tokenizer=self.processing_class.tokenizer,
-                        threshold=self.papo_config.routing_threshold,
+                        threshold=self.omni_perception_config.routing_threshold,
                     )
                     
                     sim_matrices = {
@@ -1094,23 +1093,23 @@ class VLMGRPOTrainer(Trainer):
                         'audio_token_mask': token_masks_dict['audio_token_mask'],
                     }
                     
-                    print(f"[PAPO V2] Converted sim_results to token masks, shapes: "
+                    print(f"[Omni-Perception V2] Converted sim_results to token masks, shapes: "
                           f"visual={sim_matrices['visual_token_mask'].shape}, "
                           f"audio={sim_matrices['audio_token_mask'].shape}")
                     
                     # Log routing statistics
                     visual_ratio = sim_matrices['visual_token_mask'].sum() / sim_matrices['visual_token_mask'].numel()
                     audio_ratio = sim_matrices['audio_token_mask'].sum() / sim_matrices['audio_token_mask'].numel()
-                    print(f"[PAPO V2] Token routing: visual={visual_ratio:.2%}, audio={audio_ratio:.2%}")
+                    print(f"[Omni-Perception V2] Token routing: visual={visual_ratio:.2%}, audio={audio_ratio:.2%}")
                     
                 except Exception as e:
                     import traceback
-                    print(f"[PAPO V2 ERROR] Failed to convert sim_results to token masks: {e}")
+                    print(f"[Omni-Perception V2 ERROR] Failed to convert sim_results to token masks: {e}")
                     traceback.print_exc()
                     sim_matrices = {}
             else:
-                print(f"[PAPO V2 WARNING] No sim_results available; routing will cover all tokens")
-        # ===================== END PAPO V2 =====================
+                print(f"[Omni-Perception V2 WARNING] No sim_results available; routing will cover all tokens")
+        # ===================== END Omni-Perception V2 =====================
 
         return {
             "prompt_ids": prompt_ids,
@@ -1121,8 +1120,8 @@ class VLMGRPOTrainer(Trainer):
             "ref_per_token_logps": ref_per_token_logps,
             "advantages": advantages,
             "multimodal_inputs": multimodal_inputs,
-            "papo_data": papo_data,
-            "sim_matrices": sim_matrices,  # Add sim_matrices for PAPO V2
+            "omni_perception_data": omni_perception_data,
+            "sim_matrices": sim_matrices,  # Add sim_matrices for Omni-Perception V2
         }
 
     def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
@@ -1195,46 +1194,46 @@ class VLMGRPOTrainer(Trainer):
         clip_ratio = (is_clipped * completion_mask).sum() / completion_mask.sum()
         self._metrics[mode]["clip_ratio"].append(self.accelerator.gather_for_metrics(clip_ratio).mean().item())
 
-        # ===================== PAPO Loss =====================
-        if self.use_papo and self.papo_config is not None:
-            papo_data = inputs.get("papo_data", {})
+        # ===================== Omni-Perception Loss =====================
+        if self.use_omni_perception and self.omni_perception_config is not None:
+            omni_perception_data = inputs.get("omni_perception_data", {})
             
-            if papo_data:
+            if omni_perception_data:
                 try:
-                    if self.papo_config.version == PAPOVersion.V0:
-                        masked_logps = papo_data.get("masked_per_token_logps")
+                    if self.omni_perception_config.version == OmniPerceptionVersion.V0:
+                        masked_logps = omni_perception_data.get("masked_per_token_logps")
                         if masked_logps is not None:
-                            papo_loss, papo_metrics = compute_papo_loss_v0(
+                            omni_perception_loss, omni_perception_metrics = compute_omni_perception_loss_v0(
                                 log_probs_full=per_token_logps,
                                 log_probs_masked=masked_logps,
                                 completion_mask=completion_mask,
-                                kl_coef=self.papo_config.kl_coef,
-                                entropy_coef=self.papo_config.entropy_coef,
+                                kl_coef=self.omni_perception_config.kl_coef,
+                                entropy_coef=self.omni_perception_config.entropy_coef,
                             )
-                            loss = loss + papo_loss
-                            for key, value in papo_metrics.items():
+                            loss = loss + omni_perception_loss
+                            for key, value in omni_perception_metrics.items():
                                 self._metrics[mode][key].append(value)
 
-                    elif self.papo_config.version == PAPOVersion.V1:
-                        no_v_logps = papo_data.get("no_v_per_token_logps")
-                        no_a_logps = papo_data.get("no_a_per_token_logps")
+                    elif self.omni_perception_config.version == OmniPerceptionVersion.V1:
+                        no_v_logps = omni_perception_data.get("no_v_per_token_logps")
+                        no_a_logps = omni_perception_data.get("no_a_per_token_logps")
                         if no_v_logps is not None and no_a_logps is not None:
-                            papo_loss, papo_metrics = compute_papo_loss_v1(
+                            omni_perception_loss, omni_perception_metrics = compute_omni_perception_loss_v1(
                                 log_probs_full=per_token_logps,
                                 log_probs_no_v=no_v_logps,
                                 log_probs_no_a=no_a_logps,
                                 completion_mask=completion_mask,
-                                kl_coef=self.papo_config.kl_coef,
-                                entropy_coef=self.papo_config.entropy_coef,
+                                kl_coef=self.omni_perception_config.kl_coef,
+                                entropy_coef=self.omni_perception_config.entropy_coef,
                             )
-                            loss = loss + papo_loss
-                            for key, value in papo_metrics.items():
+                            loss = loss + omni_perception_loss
+                            for key, value in omni_perception_metrics.items():
                                 self._metrics[mode][key].append(value)
 
-                    elif self.papo_config.version == PAPOVersion.V2:
-                        # V2: Matrix-guided fine-grained PAPO
-                        no_v_logps = papo_data.get("no_v_per_token_logps")
-                        no_a_logps = papo_data.get("no_a_per_token_logps")
+                    elif self.omni_perception_config.version == OmniPerceptionVersion.V2:
+                        # V2: Matrix-guided fine-grained Omni-Perception
+                        no_v_logps = omni_perception_data.get("no_v_per_token_logps")
+                        no_a_logps = omni_perception_data.get("no_a_per_token_logps")
                         
                         # Get similarity matrices from inputs (computed by reward functions)
                         sim_matrices = inputs.get("sim_matrices", {})
@@ -1251,25 +1250,25 @@ class VLMGRPOTrainer(Trainer):
                                 visual_token_mask = torch.ones_like(completion_mask)
                                 audio_token_mask = torch.ones_like(completion_mask)
                             
-                            papo_loss, papo_metrics = compute_papo_loss_v2(
+                            omni_perception_loss, omni_perception_metrics = compute_omni_perception_loss_v2(
                                 log_probs_full=per_token_logps,
                                 log_probs_no_v=no_v_logps,
                                 log_probs_no_a=no_a_logps,
                                 completion_mask=completion_mask,
                                 visual_token_mask=visual_token_mask,
                                 audio_token_mask=audio_token_mask,
-                                kl_coef=self.papo_config.kl_coef,
-                                entropy_coef=self.papo_config.entropy_coef,
+                                kl_coef=self.omni_perception_config.kl_coef,
+                                entropy_coef=self.omni_perception_config.entropy_coef,
                             )
-                            loss = loss + papo_loss
-                            for k, v in papo_metrics.items():
+                            loss = loss + omni_perception_loss
+                            for k, v in omni_perception_metrics.items():
                                 self._metrics[mode][k].append(v)
                                 
                 except Exception as e:
                     import traceback
-                    print(f"[PAPO ERROR] Failed to compute PAPO loss: {e}")
+                    print(f"[Omni-Perception ERROR] Failed to compute Omni-Perception loss: {e}")
                     traceback.print_exc()
-        # ===================== END PAPO Loss =====================
+        # ===================== END Omni-Perception Loss =====================
 
         return loss
 

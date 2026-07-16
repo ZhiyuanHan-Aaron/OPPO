@@ -153,33 +153,32 @@ class GRPOScriptArguments(ScriptArguments):
         default=False,
         metadata={"help": "Maximum number of anyres blocks for the image (for InternVL)"},
     )
-    # PAPO (Perception-Aware Policy Optimization) arguments
-    # Default values aligned with original PAPO paper
-    papo_enabled: bool = field(
+    # Omni-Perception Loss arguments
+    omni_perception_enabled: bool = field(
         default=False,
-        metadata={"help": "Enable PAPO (Perception-Aware Policy Optimization)"},
+        metadata={"help": "Enable Omni-Perception Loss."},
     )
-    papo_version: str = field(
+    omni_perception_version: str = field(
         default="v2",
-        metadata={"help": "PAPO version selected by the launcher: v0, v1, or v2."},
+        metadata={"help": "Omni-Perception version selected by the launcher: v0, v1, or v2."},
     )
-    papo_mask_ratio: float = field(
+    omni_perception_mask_ratio: float = field(
         default=0.6,
-        metadata={"help": "PAPO mask ratio (original PAPO uses 0.6 / 60 percent blackening)"},
+        metadata={"help": "Masking ratio for counterfactual modality inputs."},
     )
-    papo_kl_coef: float = field(
+    omni_perception_kl_coef: float = field(
         default=0.001,
-        metadata={"help": "PAPO KL divergence coefficient (original PAPO: 1e-3)"},
+        metadata={"help": "Weight of Omni-Perception Loss."},
     )
-    papo_entropy_coef: float = field(
+    omni_perception_entropy_coef: float = field(
         default=0.0002,
-        metadata={"help": "PAPO entropy regularization coefficient (original PAPO: 0.03)"},
+        metadata={"help": "Entropy regularization coefficient for masked passes."},
     )
-    papo_use_noise: bool = field(
+    omni_perception_use_noise: bool = field(
         default=False,
-        metadata={"help": "Use noise instead of zeros for masking (original PAPO uses zeros/black)"},
+        metadata={"help": "Use noise instead of zeros for modality masking."},
     )
-    papo_routing_threshold: float = field(
+    omni_perception_routing_threshold: float = field(
         default=0.5,
         metadata={"help": "Routing threshold for V2 modality assignment"},
     )
@@ -502,7 +501,7 @@ def main(script_args, training_args, model_args):
     print("using vlm module:", vlm_module_cls.__name__)
 
     # Load the reward functions
-    # Dynamically load the four rewards selected by submit_grpo_papo.sh.
+    # Dynamically load the four rewards selected by submit_grpo.sh.
     reward_funcs = []
     reward_weights = []
     
@@ -530,27 +529,27 @@ def main(script_args, training_args, model_args):
     
     training_args.reward_weights = reward_weights
     
-    # ===================== PAPO Configuration =====================
-    # Build PAPO config from script_args
-    papo_config = {
-        "enabled": script_args.papo_enabled,
-        "version": script_args.papo_version,
-        "mask_ratio": script_args.papo_mask_ratio,
-        "use_noise": script_args.papo_use_noise,
-        "kl_coef": script_args.papo_kl_coef,
-        "entropy_coef": script_args.papo_entropy_coef,
-        "routing_threshold": script_args.papo_routing_threshold,
+    # ===================== Omni-Perception Configuration =====================
+    # Build Omni-Perception config from script_args
+    omni_perception_config = {
+        "enabled": script_args.omni_perception_enabled,
+        "version": script_args.omni_perception_version,
+        "mask_ratio": script_args.omni_perception_mask_ratio,
+        "use_noise": script_args.omni_perception_use_noise,
+        "kl_coef": script_args.omni_perception_kl_coef,
+        "entropy_coef": script_args.omni_perception_entropy_coef,
+        "routing_threshold": script_args.omni_perception_routing_threshold,
     }
-    training_args.papo_config = papo_config
+    training_args.omni_perception_config = omni_perception_config
     
     print(f"[GRPO] reward_funcs: {script_args.reward_funcs}")
     print(f"[GRPO] Loaded reward_funcs: {reward_funcs}, weights: {reward_weights}")
-    print(f"[GRPO] PAPO config: {papo_config}")
+    print(f"[GRPO] Omni-Perception config: {omni_perception_config}")
     
-    # 同步 affect_reward 的 score threshold 与 PAPO routing threshold
+    # 同步 affect_reward 的 score threshold 与 Omni-Perception routing threshold
     try:
         import affect_r1.affect_reward as affect_reward
-        affect_reward.set_score_threshold(script_args.papo_routing_threshold)
+        affect_reward.set_score_threshold(script_args.omni_perception_routing_threshold)
     except ImportError:
         print("[GRPO] Warning: Could not import affect_reward to set score threshold")
     # import ipdb;ipdb.set_trace()

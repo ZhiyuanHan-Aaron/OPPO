@@ -133,12 +133,12 @@ def _detect_embedder_type(path: str) -> str:
 
 _EMBEDDER_TYPE = _detect_embedder_type(_DEFAULT_EMBEDDER_PATH)
 
-# Perception reward 计算中的相似度阈值，与 PAPO routing threshold 保持一致
+# Omni-Perception Reward 的相似度阈值，与 Omni-Perception Loss 的路由阈值保持一致
 # 可通过 set_score_threshold() 函数设置，默认值 0.5
 _SCORE_THRESHOLD = 0.5
 
 def set_score_threshold(threshold: float):
-    """设置 perception reward 计算中的相似度阈值，与 PAPO routing threshold 保持一致。"""
+    """设置 Omni-Perception Reward 的相似度阈值。"""
     global _SCORE_THRESHOLD
     _SCORE_THRESHOLD = threshold
     print(f"[affect_reward] Score threshold set to {threshold}")
@@ -565,11 +565,11 @@ def rubric_coh_reward(completions, **kwargs):
     return rewards
 
 
-# ========================== PAPO V2 Support: Similarity Matrices ==========================
+# ========================== Evidence-Routing Matrices ==========================
 
-def compute_similarity_matrices_for_papo(completions, **kwargs):
+def compute_evidence_routing_matrices(completions, **kwargs):
     """
-    Compute similarity matrices for PAPO V2 routing.
+    Compute evidence-routing matrices for Omni-Perception Reward and Loss.
     
     Returns:
         List of dicts, each containing:
@@ -651,13 +651,13 @@ def compute_modality_token_masks(
     threshold: float = 0.5,
 ):
     """
-    Compute token-level modality masks for PAPO V2.
+    Compute token-level modality masks for Omni-Perception Loss.
     
     This function maps sentence-level modality assignments to token-level masks.
     Uses precise token counts from tokenizer for accurate mapping.
     
     Args:
-        sim_results: List of similarity matrix results from compute_similarity_matrices_for_papo
+        sim_results: List of similarity matrix results from compute_evidence_routing_matrices
         completion_ids: Token IDs of completions (B, L)
         tokenizer: Tokenizer for encoding sentences
         threshold: Similarity threshold for modality routing
@@ -771,5 +771,5 @@ def rubric_perc_reward_with_matrices(completions, **kwargs):
         Tuple of (rewards, sim_results)
     """
     rewards = _rubric_perc_reward(completions, **kwargs)
-    sim_results = compute_similarity_matrices_for_papo(completions, **kwargs)
+    sim_results = compute_evidence_routing_matrices(completions, **kwargs)
     return rewards, sim_results
