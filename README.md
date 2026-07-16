@@ -1,4 +1,4 @@
-# OPPO
+# Omni-Perception Policy Optimization for Multimodal Emotion Reasoning
 
 <div align="center">
 
@@ -10,7 +10,7 @@
 
 ---
 
-Official implementation of OPPO for open-vocabulary multimodal emotion reasoning with Qwen2.5-Omni.
+Official implementation of **OPPO (Omni-Perception Policy Optimization)** for open-vocabulary multimodal emotion reasoning with Qwen2.5-Omni. OPPO combines an **Omni-Perception Reward** for multimodal cue utilization with an **Omni-Perception Loss** for faithful modality-specific reasoning.
 
 ## Installation
 
@@ -29,7 +29,7 @@ The released metadata is stored in `affect_r1/data/`:
 
 - `sft_5000.jsonl`: SFT records.
 - `rl_with_extracted_clues_fixed.jsonl`: RL records with visual, audio, and reasoning clues.
-- `rl_rubric_embeddings.pt`: precomputed clue embeddings used by PAPO routing and rubric rewards.
+- `rl_rubric_embeddings.pt`: precomputed clue embeddings used by the Omni-Perception Reward and the evidence routing in the Omni-Perception Loss.
 
 The JSONL files reference the original media paths; video and audio files are not included. Rewrite the media root before training:
 
@@ -61,24 +61,31 @@ bash affect_r1/submit_sft_fixed.sh
 
 ## Reinforcement Learning
 
-The PAPO-v2 entry point is `affect_r1/submit_grpo_papo.sh`:
+The OPPO reinforcement-learning entry point is `affect_r1/submit_grpo_papo.sh`:
 
 ```bash
 SFT_MODEL_PATH="$PWD/outputs/oppo_sft" \
-OUTPUT_DIR="$PWD/outputs/oppo_papo" \
+OUTPUT_DIR="$PWD/outputs/oppo_rl" \
 bash affect_r1/submit_grpo_papo.sh
 ```
 
-The launcher selects the released RL JSONL and rubric embedding by default. When using rebased copies, pass absolute `TRAIN_DATA` and `RUBRIC_EMB_PATH` paths. Set `DRY_RUN=1` to print either training command without launching it. Multi-node and cluster settings can be supplied through the environment variables documented in the launch scripts.
+The launcher selects the released RL JSONL and clue embeddings by default. When using rebased copies, pass absolute `TRAIN_DATA` and `RUBRIC_EMB_PATH` paths. Set `DRY_RUN=1` to print the training command without launching it.
+
+The main method parameters added by the launcher map to the implementation as follows:
+
+- **Omni-Perception Reward:** `--reward_funcs` and `--reward_weights` select and weight the cue-coverage reward; `RUBRIC_EMBEDDER_PATH` and `RUBRIC_EMB_PATH` select its encoder and precomputed clue embeddings. The reward is implemented in `affect_r1/affect_reward.py`.
+- **Omni-Perception Loss:** `PAPO_ENABLED`, `PAPO_MASK_RATIO`, `PAPO_KL_COEF`, and `PAPO_ROUTING_THRESHOLD` control whether the loss is enabled, the masking ratio, loss weight, and evidence-routing threshold. They are passed to the legacy-compatible `--papo_*` arguments in `src/open-r1-multimodal/src/open_r1/grpo_qwenomni.py`; the loss is applied in `src/open-r1-multimodal/src/open_r1/trainer/grpo_trainer.py`.
+
+Multi-node and cluster settings can be supplied through the environment variables documented in the launch script.
 
 ## Inference
 
-Run MERBench inference with the trained checkpoint:
+Run MER-UniBench inference with the trained checkpoint:
 
 ```bash
-MODEL_PATH="$PWD/outputs/oppo_papo/checkpoint-final" \
-DATASET_ROOT=/path/to/MERBench \
-OUTPUT_ROOT="$PWD/outputs/merbench" \
+MODEL_PATH="$PWD/outputs/oppo_rl/checkpoint-final" \
+DATASET_ROOT=/path/to/MER-UniBench \
+OUTPUT_ROOT="$PWD/outputs/mer_unibench" \
 RUN_NAME=oppo \
 CKPT_NAME=checkpoint-final \
 bash affect_r1/merbench/submit_merbench_infer.sh
@@ -91,8 +98,8 @@ Select datasets with a comma-separated `DATASETS` value. The script supports loc
 Evaluate the generated JSONL predictions:
 
 ```bash
-DATASET_ROOT=/path/to/MERBench \
-OUTPUT_ROOT="$PWD/outputs/merbench" \
+DATASET_ROOT=/path/to/MER-UniBench \
+OUTPUT_ROOT="$PWD/outputs/mer_unibench" \
 RUN_NAME=oppo \
 CKPT_NAME=checkpoint-final \
 DATASETS=OVMERDPlus,MER2024,MELD \
