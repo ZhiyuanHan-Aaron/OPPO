@@ -1,0 +1,500 @@
+{"name":"sample_00000000","question":"Does the audio contain tone is initially raised?","expected_answer":"no"}
+{"name":"sample_00000000","question":"Does the audio contain expressing dissatisfaction and impatience?","expected_answer":"no"}
+{"name":"sample_00000007","question":"Does the audio contain loud, with a calm tone?","expected_answer":"no"}
+{"name":"sample_00000007","question":"Does the audio contain hint of laughter?","expected_answer":"no"}
+{"name":"sample_00000021","question":"Does the audio contain longer pause between 'Are you genuinely willing' and 'to be with Xiaochuan?'?","expected_answer":"no"}
+{"name":"sample_00000033","question":"Does the audio contain fast-paced speech?","expected_answer":"no"}
+{"name":"sample_00000033","question":"Does the audio contain low and monotonous tone?","expected_answer":"no"}
+{"name":"sample_00000039","question":"Does the audio contain urgent and loud?","expected_answer":"no"}
+{"name":"sample_00000039","question":"Does the audio contain fast pace?","expected_answer":"no"}
+{"name":"sample_00000055","question":"Does the audio contain speaking voice sounds deep and heavy?","expected_answer":"no"}
+{"name":"sample_00000068","question":"Does the audio contain low and emotional tone?","expected_answer":"no"}
+{"name":"sample_00000068","question":"Does the audio contain slight tremor?","expected_answer":"no"}
+{"name":"sample_00000070","question":"Does the audio contain low and weak voice?","expected_answer":"no"}
+{"name":"sample_00000070","question":"Does the audio contain slow pace?","expected_answer":"no"}
+{"name":"sample_00000073","question":"Does the audio contain volume is loud?","expected_answer":"no"}
+{"name":"sample_00000073","question":"Does the audio contain speech is fast?","expected_answer":"no"}
+{"name":"sample_00000114","question":"Does the audio contain voice becomes louder and faster?","expected_answer":"no"}
+{"name":"sample_00000114","question":"Does the audio contain appearing more excited?","expected_answer":"no"}
+{"name":"sample_00000118","question":"Does the audio contain voice starts off steady and stable?","expected_answer":"no"}
+{"name":"sample_00000118","question":"Does the audio contain deep breaths and noticeable sighs?","expected_answer":"no"}
+{"name":"sample_00000126","question":"Does the audio contain serious tone?","expected_answer":"no"}
+{"name":"sample_00000126","question":"Does the audio contain increased speed?","expected_answer":"no"}
+{"name":"sample_00000153","question":"Does the audio contain cheerful and pleasant voice?","expected_answer":"no"}
+{"name":"sample_00000153","question":"Does the audio contain speaking at a fast pace?","expected_answer":"no"}
+{"name":"sample_00000166","question":"Does the audio contain expresses surprise?","expected_answer":"no"}
+{"name":"sample_00000166","question":"Does the audio contain stutters and appears nervous?","expected_answer":"no"}
+{"name":"sample_00000174","question":"Does the audio contain surprised tone?","expected_answer":"no"}
+{"name":"sample_00000174","question":"Does the audio contain sound of swallowing saliva?","expected_answer":"no"}
+{"name":"sample_00000203","question":"Does the audio contain low tone?","expected_answer":"no"}
+{"name":"sample_00000203","question":"Does the audio contain sad atmosphere of the background music?","expected_answer":"no"}
+{"name":"sample_00000213","question":"Does the audio contain strong tone?","expected_answer":"no"}
+{"name":"sample_00000213","question":"Does the audio contain high volume?","expected_answer":"no"}
+{"name":"sample_00000215","question":"Does the audio contain voice is calm and soothing?","expected_answer":"no"}
+{"name":"sample_00000215","question":"Does the audio contain gentle tone?","expected_answer":"no"}
+{"name":"sample_00000218","question":"Does the audio contain high volume?","expected_answer":"no"}
+{"name":"sample_00000218","question":"Does the audio contain fast pace?","expected_answer":"no"}
+{"name":"sample_00000225","question":"Does the audio contain tone is relatively calm?","expected_answer":"no"}
+{"name":"sample_00000227","question":"Does the audio contain feels confident and satisfied in his voice?","expected_answer":"no"}
+{"name":"sample_00000240","question":"Does the audio contain speaks with an exclamation tone?","expected_answer":"no"}
+{"name":"sample_00000256","question":"Does the audio contain crying tone?","expected_answer":"no"}
+{"name":"sample_00000256","question":"Does the audio contain strong feeling of sadness?","expected_answer":"no"}
+{"name":"sample_00000276","question":"Does the audio contain sobbing?","expected_answer":"no"}
+{"name":"sample_00000276","question":"Does the audio contain sighing?","expected_answer":"no"}
+{"name":"sample_00000278","question":"Does the audio contain feels happy and teasing?","expected_answer":"no"}
+{"name":"sample_00000278","question":"Does the audio contain lingering tone in the middle of the word '额'?","expected_answer":"no"}
+{"name":"sample_00000286","question":"Does the audio contain steady but with noticeable long inhalations?","expected_answer":"no"}
+{"name":"sample_00000286","question":"Does the audio contain tone becomes low and monotonous?","expected_answer":"no"}
+{"name":"sample_00000294","question":"Does the audio contain lack of audio clues?","expected_answer":"no"}
+{"name":"sample_00000296","question":"Does the audio contain tone is stern and aggressive?","expected_answer":"no"}
+{"name":"sample_00000296","question":"Does the audio contain pauses and emphasis on certain words?","expected_answer":"no"}
+{"name":"sample_00000325","question":"Does the audio contain choked voice?","expected_answer":"no"}
+{"name":"sample_00000325","question":"Does the audio contain sobbing tone?","expected_answer":"no"}
+{"name":"sample_00000338","question":"Does the audio contain sighing?","expected_answer":"no"}
+{"name":"sample_00000338","question":"Does the audio contain low tone of voice?","expected_answer":"no"}
+{"name":"sample_00000346","question":"Does the audio contain monotonous and flat tone?","expected_answer":"no"}
+{"name":"sample_00000353","question":"Does the audio contain voice is deep?","expected_answer":"no"}
+{"name":"sample_00000353","question":"Does the audio contain tone is heavy?","expected_answer":"no"}
+{"name":"sample_00000361","question":"Does the audio contain advising others and hoping they will be more vigilant?","expected_answer":"no"}
+{"name":"sample_00000363","question":"Does the audio contain calm tone?","expected_answer":"no"}
+{"name":"sample_00000365","question":"Does the audio contain speaks quickly without pauses in the middle of sentences?","expected_answer":"no"}
+{"name":"sample_00000365","question":"Does the audio contain displaying a more excited tone?","expected_answer":"no"}
+{"name":"sample_00000368","question":"Does the audio contain tone rises at the end of the sentence?","expected_answer":"no"}
+{"name":"sample_00000368","question":"Does the audio contain questioning tone?","expected_answer":"no"}
+{"name":"sample_00000370","question":"Does the audio contain tone carries a sense of self-mockery?","expected_answer":"no"}
+{"name":"sample_00000385","question":"Does the audio contain excited and playful?","expected_answer":"no"}
+{"name":"sample_00000385","question":"Does the audio contain high-pitched and cheerful tone?","expected_answer":"no"}
+{"name":"sample_00000388","question":"Does the audio contain high-pitched and emotional tone?","expected_answer":"no"}
+{"name":"sample_00000388","question":"Does the audio contain fast pace?","expected_answer":"no"}
+{"name":"sample_00000393","question":"Does the audio contain fast-paced speech?","expected_answer":"no"}
+{"name":"sample_00000393","question":"Does the audio contain high volume?","expected_answer":"no"}
+{"name":"sample_00000406","question":"Does the audio contain questioning tone expresses the character's confusion?","expected_answer":"no"}
+{"name":"sample_00000407","question":"Does the audio contain fast-paced and loud speech?","expected_answer":"no"}
+{"name":"sample_00000420","question":"Does the audio contain tone and intonation of the character's voice are relatively steady?","expected_answer":"no"}
+{"name":"sample_00000420","question":"Does the audio contain hint of laughter?","expected_answer":"no"}
+{"name":"sample_00000439","question":"Does the audio contain voice volume is louder?","expected_answer":"no"}
+{"name":"sample_00000439","question":"Does the audio contain tone rises when expressing 'Ah'?","expected_answer":"no"}
+{"name":"sample_00000447","question":"Does the audio contain speaks at a fast pace?","expected_answer":"no"}
+{"name":"sample_00000447","question":"Does the audio contain sobbing tone?","expected_answer":"no"}
+{"name":"sample_00000461","question":"Does the audio contain voice is low and slow?","expected_answer":"no"}
+{"name":"sample_00000476","question":"Does the audio contain low and monotonous tone?","expected_answer":"no"}
+{"name":"sample_00000493","question":"Does the audio contain sharp voice?","expected_answer":"no"}
+{"name":"sample_00000493","question":"Does the audio contain fast-paced?","expected_answer":"no"}
+{"name":"sample_00000499","question":"Does the audio contain speaks in a calm tone?","expected_answer":"no"}
+{"name":"sample_00000499","question":"Does the audio contain pitch and volume remain steady?","expected_answer":"no"}
+{"name":"sample_00000502","question":"Does the audio contain relatively relaxed tone?","expected_answer":"no"}
+{"name":"sample_00000508","question":"Does the audio contain frequent pauses between sentences?","expected_answer":"no"}
+{"name":"sample_00000508","question":"Does the audio contain hesitant and pause-filled speech?","expected_answer":"no"}
+{"name":"sample_00000515","question":"Does the audio contain high-pitched tone?","expected_answer":"no"}
+{"name":"sample_00000515","question":"Does the audio contain fast-paced tone?","expected_answer":"no"}
+{"name":"sample_00000518","question":"Does the audio contain sound 'tsk'?","expected_answer":"no"}
+{"name":"sample_00000519","question":"Does the audio contain fast-paced speech?","expected_answer":"no"}
+{"name":"sample_00000519","question":"Does the audio contain high pitch?","expected_answer":"no"}
+{"name":"sample_00000535","question":"Does the audio contain high-pitched and emotional tone?","expected_answer":"no"}
+{"name":"sample_00000536","question":"Does the audio contain low and monotonous tone?","expected_answer":"no"}
+{"name":"sample_00000536","question":"Does the audio contain speaking while crying?","expected_answer":"no"}
+{"name":"sample_00000549","question":"Does the audio contain tone is generally steady?","expected_answer":"no"}
+{"name":"sample_00000549","question":"Does the audio contain rising intonation at the end?","expected_answer":"no"}
+{"name":"sample_00000561","question":"Does the audio contain speaks at a fast but steady pace?","expected_answer":"no"}
+{"name":"sample_00000569","question":"Does the audio contain low tone?","expected_answer":"no"}
+{"name":"sample_00000569","question":"Does the audio contain long silence before and after his speech?","expected_answer":"no"}
+{"name":"sample_00000571","question":"Does the audio contain deliberately lowers her tone?","expected_answer":"no"}
+{"name":"sample_00000571","question":"Does the audio contain rise in her voice when she says the words 'encounter a benefactor'?","expected_answer":"no"}
+{"name":"sample_00000601","question":"Does the audio contain laughs?","expected_answer":"no"}
+{"name":"sample_00000601","question":"Does the audio contain soft tone?","expected_answer":"no"}
+{"name":"sample_00000602","question":"Does the audio contain emphasizes his desire to continue speaking?","expected_answer":"no"}
+{"name":"sample_00000602","question":"Does the audio contain expresses his dissatisfaction with being interrupted?","expected_answer":"no"}
+{"name":"sample_00000605","question":"Does the audio contain voice sounds happy and relaxed?","expected_answer":"no"}
+{"name":"sample_00000605","question":"Does the audio contain lively and cheerful?","expected_answer":"no"}
+{"name":"sample_00000607","question":"Does the audio contain voice sounds excited and enthusiastic?","expected_answer":"no"}
+{"name":"sample_00000607","question":"Does the audio contain positive and cheerful tone?","expected_answer":"no"}
+{"name":"sample_00000613","question":"Does the audio contain aggressive tone?","expected_answer":"no"}
+{"name":"sample_00000613","question":"Does the audio contain intonation of each sentence rising?","expected_answer":"no"}
+{"name":"sample_00000639","question":"Does the audio contain speaks at a fast pace?","expected_answer":"no"}
+{"name":"sample_00000639","question":"Does the audio contain noticeable increase in pitch?","expected_answer":"no"}
+{"name":"sample_00000646","question":"Does the audio contain fast-paced?","expected_answer":"no"}
+{"name":"sample_00000646","question":"Does the audio contain sounds urgent?","expected_answer":"no"}
+{"name":"sample_00000648","question":"Does the audio contain sharp and aggressive tone?","expected_answer":"no"}
+{"name":"sample_00000648","question":"Does the audio contain fast speech?","expected_answer":"no"}
+{"name":"sample_00000653","question":"Does the audio contain heavy nasal voice?","expected_answer":"no"}
+{"name":"sample_00000653","question":"Does the audio contain choked voice?","expected_answer":"no"}
+{"name":"sample_00000665","question":"Does the audio contain slow pace?","expected_answer":"no"}
+{"name":"sample_00000668","question":"Does the audio contain tone word '啊' at the end of the speech?","expected_answer":"no"}
+{"name":"sample_00000669","question":"Does the audio contain speaks with a stutter?","expected_answer":"no"}
+{"name":"sample_00000669","question":"Does the audio contain stuttering speech expresses feelings of nervousness, anxiety, or unease?","expected_answer":"no"}
+{"name":"sample_00000679","question":"Does the audio contain speaks at a slow pace?","expected_answer":"no"}
+{"name":"sample_00000679","question":"Does the audio contain gentle and warm voice?","expected_answer":"no"}
+{"name":"sample_00000680","question":"Does the audio contain tone goes down and slightly pauses?","expected_answer":"no"}
+{"name":"sample_00000680","question":"Does the audio contain says the rest of the words with a bit of laughter?","expected_answer":"no"}
+{"name":"sample_00000686","question":"Does the audio contain positive and cheerful tone of the character's voice?","expected_answer":"no"}
+{"name":"sample_00000686","question":"Does the audio contain relaxed and humorous tone?","expected_answer":"no"}
+{"name":"sample_00000689","question":"Does the audio contain emphasized the sound when expressing 'very'?","expected_answer":"no"}
+{"name":"sample_00000689","question":"Does the audio contain emphasized that he had been waiting for a long time?","expected_answer":"no"}
+{"name":"sample_00000694","question":"Does the audio contain fast-paced and excited tone?","expected_answer":"no"}
+{"name":"sample_00000716","question":"Does the audio contain high volume?","expected_answer":"no"}
+{"name":"sample_00000716","question":"Does the audio contain fast pace?","expected_answer":"no"}
+{"name":"sample_00000727","question":"Does the audio contain tone is extremely mournful?","expected_answer":"no"}
+{"name":"sample_00000727","question":"Does the audio contain downward intonation?","expected_answer":"no"}
+{"name":"sample_00000741","question":"Does the audio contain speaks slowly with a low tone?","expected_answer":"no"}
+{"name":"sample_00000741","question":"Does the audio contain pauses between sentences?","expected_answer":"no"}
+{"name":"sample_00000788","question":"Does the audio contain pause between 'I found' and 'someone is tracking us'?","expected_answer":"no"}
+{"name":"sample_00000808","question":"Does the audio contain tone carries a sense of despair and helplessness?","expected_answer":"no"}
+{"name":"sample_00000817","question":"Does the audio contain cheerful and positive tone?","expected_answer":"no"}
+{"name":"sample_00000817","question":"Does the audio contain soft and soothing voice?","expected_answer":"no"}
+{"name":"sample_00000823","question":"Does the audio contain stuttering?","expected_answer":"no"}
+{"name":"sample_00000823","question":"Does the audio contain fast speaking pace?","expected_answer":"no"}
+{"name":"sample_00000839","question":"Does the audio contain fast-paced speech?","expected_answer":"no"}
+{"name":"sample_00000839","question":"Does the audio contain intense emotions?","expected_answer":"no"}
+{"name":"sample_00000855","question":"Does the audio contain fast-paced?","expected_answer":"no"}
+{"name":"sample_00000855","question":"Does the audio contain loud?","expected_answer":"no"}
+{"name":"sample_00000877","question":"Does the audio contain sigh at the end of the speech?","expected_answer":"no"}
+{"name":"sample_00000877","question":"Does the audio contain heavy mood?","expected_answer":"no"}
+{"name":"sample_00000884","question":"Does the audio contain calm tone and intonation?","expected_answer":"no"}
+{"name":"sample_00000894","question":"Does the audio contain questioning and accusatory tone?","expected_answer":"no"}
+{"name":"sample_00000906","question":"Does the audio contain speaks slowly?","expected_answer":"no"}
+{"name":"sample_00000907","question":"Does the audio contain deep and carries a bitter and resentful emotion?","expected_answer":"no"}
+{"name":"sample_00000912","question":"Does the audio contain character's concern and worry for others?","expected_answer":"no"}
+{"name":"sample_00000927","question":"Does the audio contain gentle tone?","expected_answer":"no"}
+{"name":"sample_00000927","question":"Does the audio contain slight rising intonation?","expected_answer":"no"}
+{"name":"sample_00000956","question":"Does the audio contain rising tone?","expected_answer":"no"}
+{"name":"sample_00000956","question":"Does the audio contain use of '啦'?","expected_answer":"no"}
+{"name":"sample_00000958","question":"Does the audio contain voice is soft?","expected_answer":"no"}
+{"name":"sample_00000958","question":"Does the audio contain steady and affectionate tone?","expected_answer":"no"}
+{"name":"sample_00000960","question":"Does the audio contain no obvious pauses in the character's speech?","expected_answer":"no"}
+{"name":"sample_00000960","question":"Does the audio contain pace is fast?","expected_answer":"no"}
+{"name":"sample_00000972","question":"Does the audio contain volume is low?","expected_answer":"no"}
+{"name":"sample_00000972","question":"Does the audio contain volume increases?","expected_answer":"no"}
+{"name":"sample_00000980","question":"Does the audio contain expressing gratitude with a positive tone?","expected_answer":"no"}
+{"name":"sample_00000987","question":"Does the audio contain speed is fast?","expected_answer":"no"}
+{"name":"sample_00000987","question":"Does the audio contain tone is sharp and aggressive?","expected_answer":"no"}
+{"name":"sample_00001000","question":"Does the audio contain serious and firm voice?","expected_answer":"no"}
+{"name":"sample_00001000","question":"Does the audio contain serious and firm tone?","expected_answer":"no"}
+{"name":"sample_00001009","question":"Does the audio contain voice is monotonous?","expected_answer":"no"}
+{"name":"sample_00001009","question":"Does the audio contain voice becomes aggressive?","expected_answer":"no"}
+{"name":"sample_00001025","question":"Does the audio contain calm and soothing?","expected_answer":"no"}
+{"name":"sample_00001025","question":"Does the audio contain playful tone?","expected_answer":"no"}
+{"name":"sample_00001036","question":"Does the audio contain speaks quickly?","expected_answer":"no"}
+{"name":"sample_00001036","question":"Does the audio contain aggressive tone?","expected_answer":"no"}
+{"name":"sample_00001039","question":"Does the audio contain speaks quickly?","expected_answer":"no"}
+{"name":"sample_00001039","question":"Does the audio contain without pauses?","expected_answer":"no"}
+{"name":"sample_00001043","question":"Does the audio contain no pauses between sentences?","expected_answer":"no"}
+{"name":"sample_00001043","question":"Does the audio contain fast speaking speed?","expected_answer":"no"}
+{"name":"sample_00001049","question":"Does the audio contain soft and playful voice?","expected_answer":"no"}
+{"name":"sample_00001055","question":"Does the audio contain speaks at a fast pace?","expected_answer":"no"}
+{"name":"sample_00001055","question":"Does the audio contain with a loud volume?","expected_answer":"no"}
+{"name":"sample_00001068","question":"Does the audio contain tone and intonation are relatively calm?","expected_answer":"no"}
+{"name":"sample_00001073","question":"Does the audio contain tone is gentle?","expected_answer":"no"}
+{"name":"sample_00001073","question":"Does the audio contain speech rate is steady?","expected_answer":"no"}
+{"name":"sample_00001089","question":"Does the audio contain overall tone is calm?","expected_answer":"no"}
+{"name":"sample_00001089","question":"Does the audio contain conveys a relaxed and pleasant emotional state?","expected_answer":"no"}
+{"name":"sample_00001090","question":"Does the audio contain laughter can be heard?","expected_answer":"no"}
+{"name":"sample_00001090","question":"Does the audio contain relaxed tone?","expected_answer":"no"}
+{"name":"sample_00001097","question":"Does the audio contain questioning tone?","expected_answer":"no"}
+{"name":"sample_00001101","question":"Does the audio contain soft and the tone is steady?","expected_answer":"no"}
+{"name":"sample_00001101","question":"Does the audio contain longer pause between 'actually' and 'isn't this just dating?'?","expected_answer":"no"}
+{"name":"sample_00001110","question":"Does the audio contain cheerful voice?","expected_answer":"no"}
+{"name":"sample_00001110","question":"Does the audio contain upward tone?","expected_answer":"no"}
+{"name":"sample_00001116","question":"Does the audio contain tone is low?","expected_answer":"no"}
+{"name":"sample_00001116","question":"Does the audio contain pace is fast?","expected_answer":"no"}
+{"name":"sample_00001119","question":"Does the audio contain tone is stern and aggressive?","expected_answer":"no"}
+{"name":"sample_00001126","question":"Does the audio contain low and monotonous tone?","expected_answer":"no"}
+{"name":"sample_00001126","question":"Does the audio contain noticeable sighs?","expected_answer":"no"}
+{"name":"sample_00001132","question":"Does the audio contain questioning tone?","expected_answer":"no"}
+{"name":"sample_00001142","question":"Does the audio contain speech speed increases?","expected_answer":"no"}
+{"name":"sample_00001142","question":"Does the audio contain questioning tone?","expected_answer":"no"}
+{"name":"sample_00001146","question":"Does the audio contain tone is low?","expected_answer":"no"}
+{"name":"sample_00001152","question":"Does the audio contain voice is lively?","expected_answer":"no"}
+{"name":"sample_00001152","question":"Does the audio contain upward intonation?","expected_answer":"no"}
+{"name":"sample_00001155","question":"Does the audio contain serious tone?","expected_answer":"no"}
+{"name":"sample_00001155","question":"Does the audio contain advises the other person with a serious tone?","expected_answer":"no"}
+{"name":"sample_00001175","question":"Does the audio contain calm tone?","expected_answer":"no"}
+{"name":"sample_00001175","question":"Does the audio contain relaxed and pleasant mood?","expected_answer":"no"}
+{"name":"sample_00001176","question":"Does the audio contain rhetorical questions with a accusatory tone?","expected_answer":"no"}
+{"name":"sample_00001176","question":"Does the audio contain background music creates a sense of tension?","expected_answer":"no"}
+{"name":"sample_00001178","question":"Does the audio contain very loud?","expected_answer":"no"}
+{"name":"sample_00001178","question":"Does the audio contain shouting with all his strength?","expected_answer":"no"}
+{"name":"sample_00001184","question":"Does the audio contain voice starts off steady?","expected_answer":"no"}
+{"name":"sample_00001184","question":"Does the audio contain occasional laughter mixed in the speech?","expected_answer":"no"}
+{"name":"sample_00001189","question":"Does the audio contain speaks hesitantly?","expected_answer":"no"}
+{"name":"sample_00001189","question":"Does the audio contain sounding surprised?","expected_answer":"no"}
+{"name":"sample_00001192","question":"Does the audio contain long pause at the beginning of the speech?","expected_answer":"no"}
+{"name":"sample_00001192","question":"Does the audio contain low and heavy tone?","expected_answer":"no"}
+{"name":"sample_00001198","question":"Does the audio contain tone is sharp and aggressive?","expected_answer":"no"}
+{"name":"sample_00001198","question":"Does the audio contain emphasis at the end of each sentence?","expected_answer":"no"}
+{"name":"sample_00001199","question":"Does the audio contain positive tone?","expected_answer":"no"}
+{"name":"sample_00001199","question":"Does the audio contain strong voice?","expected_answer":"no"}
+{"name":"sample_00001215","question":"Does the audio contain high-pitched tone?","expected_answer":"no"}
+{"name":"sample_00001215","question":"Does the audio contain aggressive delivery?","expected_answer":"no"}
+{"name":"sample_00001245","question":"Does the audio contain questioning tone?","expected_answer":"no"}
+{"name":"sample_00001245","question":"Does the audio contain voice is drawn out and carries some dissatisfaction?","expected_answer":"no"}
+{"name":"sample_00001249","question":"Does the audio contain speaks quickly?","expected_answer":"no"}
+{"name":"sample_00001249","question":"Does the audio contain intense and aggressive tone?","expected_answer":"no"}
+{"name":"sample_00001255","question":"Does the audio contain obvious laughter?","expected_answer":"no"}
+{"name":"sample_00001260","question":"Does the audio contain tone is low and monotonous?","expected_answer":"no"}
+{"name":"sample_00001269","question":"Does the audio contain tone is high-pitched?","expected_answer":"no"}
+{"name":"sample_00001269","question":"Does the audio contain volume is loud?","expected_answer":"no"}
+{"name":"sample_00001286","question":"Does the audio contain doubtful and incredulous tone?","expected_answer":"no"}
+{"name":"sample_00001288","question":"Does the audio contain speaks hesitantly?","expected_answer":"no"}
+{"name":"sample_00001304","question":"Does the audio contain sobbing is very distinct?","expected_answer":"no"}
+{"name":"sample_00001304","question":"Does the audio contain speech becomes slower?","expected_answer":"no"}
+{"name":"sample_00001314","question":"Does the audio contain aggressive tone?","expected_answer":"no"}
+{"name":"sample_00001314","question":"Does the audio contain excited emotions?","expected_answer":"no"}
+{"name":"sample_00001327","question":"Does the audio contain questioning tone?","expected_answer":"no"}
+{"name":"sample_00001327","question":"Does the audio contain confusion or surprise?","expected_answer":"no"}
+{"name":"sample_00001334","question":"Does the audio contain voice drags on the word 'oh'?","expected_answer":"no"}
+{"name":"sample_00001334","question":"Does the audio contain sense of sudden realization?","expected_answer":"no"}
+{"name":"sample_00001340","question":"Does the audio contain emotions are quite excited?","expected_answer":"no"}
+{"name":"sample_00001340","question":"Does the audio contain uses a continuous interrogative tone?","expected_answer":"no"}
+{"name":"sample_00001345","question":"Does the audio contain low tone?","expected_answer":"no"}
+{"name":"sample_00001345","question":"Does the audio contain nervousness and unease?","expected_answer":"no"}
+{"name":"sample_00001346","question":"Does the audio contain fast-paced speech?","expected_answer":"no"}
+{"name":"sample_00001346","question":"Does the audio contain aggressive tone?","expected_answer":"no"}
+{"name":"sample_00001347","question":"Does the audio contain emphasis is placed on 'very important'?","expected_answer":"no"}
+{"name":"sample_00001347","question":"Does the audio contain emphasizing the urgency of the situation?","expected_answer":"no"}
+{"name":"sample_00001350","question":"Does the audio contain volume is raised?","expected_answer":"no"}
+{"name":"sample_00001354","question":"Does the audio contain obvious laughter?","expected_answer":"no"}
+{"name":"sample_00001371","question":"Does the audio contain speaks at a fast pace?","expected_answer":"no"}
+{"name":"sample_00001371","question":"Does the audio contain tone of voice can be felt as tense?","expected_answer":"no"}
+{"name":"sample_00001378","question":"Does the audio contain high volume?","expected_answer":"no"}
+{"name":"sample_00001383","question":"Does the audio contain soft voice?","expected_answer":"no"}
+{"name":"sample_00001383","question":"Does the audio contain sincere and heartfelt tone?","expected_answer":"no"}
+{"name":"sample_00001389","question":"Does the audio contain volume is raised?","expected_answer":"no"}
+{"name":"sample_00001389","question":"Does the audio contain emphasizing dissatisfaction?","expected_answer":"no"}
+{"name":"sample_00001393","question":"Does the audio contain tone is low?","expected_answer":"no"}
+{"name":"sample_00001393","question":"Does the audio contain sense of concern?","expected_answer":"no"}
+{"name":"sample_00001411","question":"Does the audio contain speaking quickly?","expected_answer":"no"}
+{"name":"sample_00001411","question":"Does the audio contain stern and aggressive tone?","expected_answer":"no"}
+{"name":"sample_00001416","question":"Does the audio contain gentle tone?","expected_answer":"no"}
+{"name":"sample_00001416","question":"Does the audio contain slightly mocking tone?","expected_answer":"no"}
+{"name":"sample_00001421","question":"Does the audio contain tone of the character is serious?","expected_answer":"no"}
+{"name":"sample_00001421","question":"Does the audio contain sound of a bottle cap still on the table?","expected_answer":"no"}
+{"name":"sample_00001433","question":"Does the audio contain positive and cheerful tone?","expected_answer":"no"}
+{"name":"sample_00001437","question":"Does the audio contain questioning tone?","expected_answer":"no"}
+{"name":"sample_00001437","question":"Does the audio contain character's state of confusion?","expected_answer":"no"}
+{"name":"sample_00001440","question":"Does the audio contain volume is low?","expected_answer":"no"}
+{"name":"sample_00001440","question":"Does the audio contain seemingly trying to restrain his emotions?","expected_answer":"no"}
+{"name":"sample_00001453","question":"Does the audio contain tone of voice is relatively calm?","expected_answer":"no"}
+{"name":"sample_00001455","question":"Does the audio contain positive and optimistic feeling?","expected_answer":"no"}
+{"name":"sample_00001455","question":"Does the audio contain without any resentment?","expected_answer":"no"}
+{"name":"sample_00001468","question":"Does the audio contain relatively calm?","expected_answer":"no"}
+{"name":"sample_00001468","question":"Does the audio contain pitch rises?","expected_answer":"no"}
+{"name":"sample_00001492","question":"Does the audio contain obvious panting sounds?","expected_answer":"no"}
+{"name":"sample_00001492","question":"Does the audio contain speaking rapidly?","expected_answer":"no"}
+{"name":"sample_00001500","question":"Does the audio contain weighty and serious tone?","expected_answer":"no"}
+{"name":"sample_00001500","question":"Does the audio contain conveying concern and attentiveness?","expected_answer":"no"}
+{"name":"sample_00001515","question":"Does the audio contain tone of resentment?","expected_answer":"no"}
+{"name":"sample_00001521","question":"Does the audio contain tone is sincere?","expected_answer":"no"}
+{"name":"sample_00001539","question":"Does the audio contain tone and intonation are relatively calm?","expected_answer":"no"}
+{"name":"sample_00001557","question":"Does the audio contain sobbing tone?","expected_answer":"no"}
+{"name":"sample_00001580","question":"Does the audio contain firm and loud tone?","expected_answer":"no"}
+{"name":"sample_00001586","question":"Does the audio contain soft and the tone is relatively calm?","expected_answer":"no"}
+{"name":"sample_00001589","question":"Does the audio contain tone is urgent?","expected_answer":"no"}
+{"name":"sample_00001589","question":"Does the audio contain emotions are heightened?","expected_answer":"no"}
+{"name":"sample_00001614","question":"Does the audio contain long silence in the first half?","expected_answer":"no"}
+{"name":"sample_00001614","question":"Does the audio contain tone carries a sense of questioning?","expected_answer":"no"}
+{"name":"sample_00001619","question":"Does the audio contain urgent and excited voice?","expected_answer":"no"}
+{"name":"sample_00001619","question":"Does the audio contain high level of emotion and aggression?","expected_answer":"no"}
+{"name":"sample_00001620","question":"Does the audio contain character sighs?","expected_answer":"no"}
+{"name":"sample_00001620","question":"Does the audio contain expressing a negative attitude?","expected_answer":"no"}
+{"name":"sample_00001629","question":"Does the audio contain speaks with laughter?","expected_answer":"no"}
+{"name":"sample_00001629","question":"Does the audio contain mood is quite pleasant?","expected_answer":"no"}
+{"name":"sample_00001636","question":"Does the audio contain low and helpless tone?","expected_answer":"no"}
+{"name":"sample_00001636","question":"Does the audio contain mocking laughter?","expected_answer":"no"}
+{"name":"sample_00001641","question":"Does the audio contain raises the volume?","expected_answer":"no"}
+{"name":"sample_00001641","question":"Does the audio contain expressing strong negative evaluations?","expected_answer":"no"}
+{"name":"sample_00001652","question":"Does the audio contain tone and intonation of the character are calm?","expected_answer":"no"}
+{"name":"sample_00001652","question":"Does the audio contain a sense of advice and concern?","expected_answer":"no"}
+{"name":"sample_00001655","question":"Does the audio contain tone is aggressive?","expected_answer":"no"}
+{"name":"sample_00001655","question":"Does the audio contain voice is filled with anger?","expected_answer":"no"}
+{"name":"sample_00001679","question":"Does the audio contain long pause between 'my first test' and 'Did I pass?'?","expected_answer":"no"}
+{"name":"sample_00001681","question":"Does the audio contain speaks at a fast pace?","expected_answer":"no"}
+{"name":"sample_00001681","question":"Does the audio contain long pause between '不是' and '你跟他干什么呀你'?","expected_answer":"no"}
+{"name":"sample_00001717","question":"Does the audio contain expresses gratitude in a calm and sincere tone?","expected_answer":"no"}
+{"name":"sample_00001720","question":"Does the audio contain speaks quickly?","expected_answer":"no"}
+{"name":"sample_00001720","question":"Does the audio contain humorous tone?","expected_answer":"no"}
+{"name":"sample_00001731","question":"Does the audio contain tone is serious?","expected_answer":"no"}
+{"name":"sample_00001732","question":"Does the audio contain low and filled with a sense of powerlessness?","expected_answer":"no"}
+{"name":"sample_00001749","question":"Does the audio contain sigh in the middle of the speech?","expected_answer":"no"}
+{"name":"sample_00001749","question":"Does the audio contain raises the volume at the word 'at all'?","expected_answer":"no"}
+{"name":"sample_00001751","question":"Does the audio contain tone and intonation of the character's voice are relatively calm?","expected_answer":"no"}
+{"name":"sample_00001751","question":"Does the audio contain conveying a sense of care towards the other person?","expected_answer":"no"}
+{"name":"sample_00001755","question":"Does the audio contain fast speech speed?","expected_answer":"no"}
+{"name":"sample_00001755","question":"Does the audio contain sharp and aggressive tone?","expected_answer":"no"}
+{"name":"sample_00001756","question":"Does the audio contain tone and intonation are relatively steady?","expected_answer":"no"}
+{"name":"sample_00001756","question":"Does the audio contain fast pace?","expected_answer":"no"}
+{"name":"sample_00001760","question":"Does the audio contain fast-paced speech?","expected_answer":"no"}
+{"name":"sample_00001760","question":"Does the audio contain high tone?","expected_answer":"no"}
+{"name":"sample_00001762","question":"Does the audio contain tone is sharp and aggressive?","expected_answer":"no"}
+{"name":"sample_00001762","question":"Does the audio contain sense of warning?","expected_answer":"no"}
+{"name":"sample_00001766","question":"Does the audio contain emotional state seems downcast?","expected_answer":"no"}
+{"name":"sample_00001774","question":"Does the audio contain speech speed increases?","expected_answer":"no"}
+{"name":"sample_00001774","question":"Does the audio contain shorter pauses between sentences?","expected_answer":"no"}
+{"name":"sample_00001776","question":"Does the audio contain low tone?","expected_answer":"no"}
+{"name":"sample_00001776","question":"Does the audio contain conveys a sense of sadness and vulnerability?","expected_answer":"no"}
+{"name":"sample_00001786","question":"Does the audio contain low tone?","expected_answer":"no"}
+{"name":"sample_00001786","question":"Does the audio contain vulnerable intonation?","expected_answer":"no"}
+{"name":"sample_00001797","question":"Does the audio contain voice is powerful?","expected_answer":"no"}
+{"name":"sample_00001797","question":"Does the audio contain accusatory tone?","expected_answer":"no"}
+{"name":"sample_00001807","question":"Does the audio contain sharp and aggressive tone?","expected_answer":"no"}
+{"name":"sample_00001807","question":"Does the audio contain loud and yelling?","expected_answer":"no"}
+{"name":"sample_00001811","question":"Does the audio contain volume is high?","expected_answer":"no"}
+{"name":"sample_00001817","question":"Does the audio contain laughter can be heard?","expected_answer":"no"}
+{"name":"sample_00001817","question":"Does the audio contain laughing with some difficulty?","expected_answer":"no"}
+{"name":"sample_00001823","question":"Does the audio contain tone is low?","expected_answer":"no"}
+{"name":"sample_00001826","question":"Does the audio contain final questioning tone?","expected_answer":"no"}
+{"name":"sample_00001826","question":"Does the audio contain sense of anticipation?","expected_answer":"no"}
+{"name":"sample_00001832","question":"Does the audio contain emphasizes the phrase 'in case he comes looking for you'?","expected_answer":"no"}
+{"name":"sample_00001841","question":"Does the audio contain heavy tone?","expected_answer":"no"}
+{"name":"sample_00001890","question":"Does the audio contain fast pace?","expected_answer":"no"}
+{"name":"sample_00001904","question":"Does the audio contain relaxed and cheerful tone?","expected_answer":"no"}
+{"name":"sample_00001921","question":"Does the audio contain speaks at a faster pace?","expected_answer":"no"}
+{"name":"sample_00001921","question":"Does the audio contain eagerly wanting to meet the other person?","expected_answer":"no"}
+{"name":"sample_00001932","question":"Does the audio contain stern and aggressive tone?","expected_answer":"no"}
+{"name":"sample_00001942","question":"Does the audio contain high volume?","expected_answer":"no"}
+{"name":"sample_00001942","question":"Does the audio contain angry tone?","expected_answer":"no"}
+{"name":"sample_00001946","question":"Does the audio contain low and weak voice?","expected_answer":"no"}
+{"name":"sample_00001948","question":"Does the audio contain tone of the character?","expected_answer":"no"}
+{"name":"sample_00001948","question":"Does the audio contain doesn't want the other person to stay for long?","expected_answer":"no"}
+{"name":"sample_00001959","question":"Does the audio contain voice is low and weak?","expected_answer":"no"}
+{"name":"sample_00001984","question":"Does the audio contain relaxed and pleasant tone?","expected_answer":"no"}
+{"name":"sample_00001984","question":"Does the audio contain laughter can be heard at the end of the speech?","expected_answer":"no"}
+{"name":"sample_00002021","question":"Does the audio contain laughs?","expected_answer":"no"}
+{"name":"sample_00002041","question":"Does the audio contain low and monotonous?","expected_answer":"no"}
+{"name":"sample_00002041","question":"Does the audio contain trembling tone?","expected_answer":"no"}
+{"name":"sample_00002055","question":"Does the audio contain tone is low?","expected_answer":"no"}
+{"name":"sample_00002055","question":"Does the audio contain hint of crying?","expected_answer":"no"}
+{"name":"sample_00002058","question":"Does the audio contain aggressive tone?","expected_answer":"no"}
+{"name":"sample_00002058","question":"Does the audio contain excited tone?","expected_answer":"no"}
+{"name":"sample_00002070","question":"Does the audio contain tone suggests that the character is trying hard to persuade someone?","expected_answer":"no"}
+{"name":"sample_00002070","question":"Does the audio contain very serious tone?","expected_answer":"no"}
+{"name":"sample_00002078","question":"Does the audio contain tone is low?","expected_answer":"no"}
+{"name":"sample_00002078","question":"Does the audio contain sense of admonition?","expected_answer":"no"}
+{"name":"sample_00002087","question":"Does the audio contain speaks quickly with a questioning tone?","expected_answer":"no"}
+{"name":"sample_00002087","question":"Does the audio contain conveying a sense of excitement?","expected_answer":"no"}
+{"name":"sample_00002094","question":"Does the audio contain tone of advice?","expected_answer":"no"}
+{"name":"sample_00002094","question":"Does the audio contain expressing the character's concern for the other person?","expected_answer":"no"}
+{"name":"sample_00002097","question":"Does the audio contain speech is fast-paced?","expected_answer":"no"}
+{"name":"sample_00002097","question":"Does the audio contain stern and aggressive tone?","expected_answer":"no"}
+{"name":"sample_00002099","question":"Does the audio contain speaks faster?","expected_answer":"no"}
+{"name":"sample_00002099","question":"Does the audio contain excited tone?","expected_answer":"no"}
+{"name":"sample_00002132","question":"Does the audio contain high volume?","expected_answer":"no"}
+{"name":"sample_00002132","question":"Does the audio contain fast speed?","expected_answer":"no"}
+{"name":"sample_00002142","question":"Does the audio contain slight pause between 'I' and 'have decided'?","expected_answer":"no"}
+{"name":"sample_00002142","question":"Does the audio contain pause between 'I want to be your' and 'girlfriend'?","expected_answer":"no"}
+{"name":"sample_00002148","question":"Does the audio contain speaks with a sob?","expected_answer":"no"}
+{"name":"sample_00002180","question":"Does the audio contain volume is loud?","expected_answer":"no"}
+{"name":"sample_00002180","question":"Does the audio contain hoarse?","expected_answer":"no"}
+{"name":"sample_00002181","question":"Does the audio contain clear laughter?","expected_answer":"no"}
+{"name":"sample_00002183","question":"Does the audio contain prolonged \"Hey\" and a rising tone?","expected_answer":"no"}
+{"name":"sample_00002183","question":"Does the audio contain speaking or singing loudly?","expected_answer":"no"}
+{"name":"sample_00002187","question":"Does the audio contain fast-paced speech?","expected_answer":"no"}
+{"name":"sample_00002187","question":"Does the audio contain loud volume?","expected_answer":"no"}
+{"name":"sample_00002212","question":"Does the audio contain tone is low?","expected_answer":"no"}
+{"name":"sample_00002212","question":"Does the audio contain doesn't have much strength to speak?","expected_answer":"no"}
+{"name":"sample_00002220","question":"Does the audio contain voice is urgent?","expected_answer":"no"}
+{"name":"sample_00002220","question":"Does the audio contain excited and anxious emotions?","expected_answer":"no"}
+{"name":"sample_00002223","question":"Does the audio contain deep inhaling sound?","expected_answer":"no"}
+{"name":"sample_00002238","question":"Does the audio contain tone is low?","expected_answer":"no"}
+{"name":"sample_00002238","question":"Does the audio contain speech is slow?","expected_answer":"no"}
+{"name":"sample_00002244","question":"Does the audio contain volume is high?","expected_answer":"no"}
+{"name":"sample_00002244","question":"Does the audio contain speech is fast?","expected_answer":"no"}
+{"name":"sample_00002253","question":"Does the audio contain raises his voice when expressing?","expected_answer":"no"}
+{"name":"sample_00002253","question":"Does the audio contain defensive questioning tone?","expected_answer":"no"}
+{"name":"sample_00002254","question":"Does the audio contain gentle tone?","expected_answer":"no"}
+{"name":"sample_00002259","question":"Does the audio contain pace quickens slightly?","expected_answer":"no"}
+{"name":"sample_00002280","question":"Does the audio contain a sigh at the beginning of the speech?","expected_answer":"no"}
+{"name":"sample_00002280","question":"Does the audio contain shaky voice?","expected_answer":"no"}
+{"name":"sample_00002283","question":"Does the audio contain speaks with great force?","expected_answer":"no"}
+{"name":"sample_00002283","question":"Does the audio contain volume of his voice continuously rises?","expected_answer":"no"}
+{"name":"sample_00002292","question":"Does the audio contain character's tone is serious?","expected_answer":"no"}
+{"name":"sample_00002292","question":"Does the audio contain admonishing meaning in the audio clues?","expected_answer":"no"}
+{"name":"sample_00002298","question":"Does the audio contain speed of speech is fast?","expected_answer":"no"}
+{"name":"sample_00002298","question":"Does the audio contain volume is high?","expected_answer":"no"}
+{"name":"sample_00002303","question":"Does the audio contain low tone?","expected_answer":"no"}
+{"name":"sample_00002303","question":"Does the audio contain sob-like quality?","expected_answer":"no"}
+{"name":"sample_00002311","question":"Does the audio contain speaking at a fast pace?","expected_answer":"no"}
+{"name":"sample_00002311","question":"Does the audio contain hint of laughter?","expected_answer":"no"}
+{"name":"sample_00002316","question":"Does the audio contain volume is high?","expected_answer":"no"}
+{"name":"sample_00002316","question":"Does the audio contain speech is fast?","expected_answer":"no"}
+{"name":"sample_00002325","question":"Does the audio contain tone and intonation are relatively calm?","expected_answer":"no"}
+{"name":"sample_00002325","question":"Does the audio contain low volume?","expected_answer":"no"}
+{"name":"sample_00002329","question":"Does the audio contain tone of the character asking about the other person's whereabouts?","expected_answer":"no"}
+{"name":"sample_00002337","question":"Does the audio contain footsteps and the sound of porcelain clashing can be heard?","expected_answer":"no"}
+{"name":"sample_00002339","question":"Does the audio contain stern and accusatory tone?","expected_answer":"no"}
+{"name":"sample_00002348","question":"Does the audio contain tone is very high and short?","expected_answer":"no"}
+{"name":"sample_00002394","question":"Does the audio contain excited tone?","expected_answer":"no"}
+{"name":"sample_00002394","question":"Does the audio contain questioning attitude?","expected_answer":"no"}
+{"name":"sample_00002419","question":"Does the audio contain background music sounds like it is in a entertainment venue like a bar?","expected_answer":"no"}
+{"name":"sample_00002420","question":"Does the audio contain speaks at a fast pace?","expected_answer":"no"}
+{"name":"sample_00002420","question":"Does the audio contain tone is sharp and aggressive?","expected_answer":"no"}
+{"name":"sample_00002444","question":"Does the audio contain tone is flirtatious and pleasant?","expected_answer":"no"}
+{"name":"sample_00002448","question":"Does the audio contain steady tone?","expected_answer":"no"}
+{"name":"sample_00002448","question":"Does the audio contain affirmative tone?","expected_answer":"no"}
+{"name":"sample_00002449","question":"Does the audio contain laughter in the voice?","expected_answer":"no"}
+{"name":"sample_00002465","question":"Does the audio contain emits a long sigh?","expected_answer":"no"}
+{"name":"sample_00002466","question":"Does the audio contain obvious sobbing sounds?","expected_answer":"no"}
+{"name":"sample_00002466","question":"Does the audio contain tearful tone?","expected_answer":"no"}
+{"name":"sample_00002476","question":"Does the audio contain tone is lively?","expected_answer":"no"}
+{"name":"sample_00002476","question":"Does the audio contain joyful mood?","expected_answer":"no"}
+{"name":"sample_00002477","question":"Does the audio contain tone of accusation?","expected_answer":"no"}
+{"name":"sample_00002504","question":"Does the audio contain playful and teasing tone?","expected_answer":"no"}
+{"name":"sample_00002511","question":"Does the audio contain tone is more excited?","expected_answer":"no"}
+{"name":"sample_00002511","question":"Does the audio contain carries a sense of accusation?","expected_answer":"no"}
+{"name":"sample_00002514","question":"Does the audio contain tone is serious?","expected_answer":"no"}
+{"name":"sample_00002518","question":"Does the audio contain slow pace?","expected_answer":"no"}
+{"name":"sample_00002518","question":"Does the audio contain long pauses?","expected_answer":"no"}
+{"name":"sample_00002536","question":"Does the audio contain voice is gentle?","expected_answer":"no"}
+{"name":"sample_00002536","question":"Does the audio contain tone of the word 'ne' at the end rises?","expected_answer":"no"}
+{"name":"sample_00002544","question":"Does the audio contain tone is quite excited?","expected_answer":"no"}
+{"name":"sample_00002550","question":"Does the audio contain tone of blame?","expected_answer":"no"}
+{"name":"sample_00002550","question":"Does the audio contain expressing the character's dissatisfaction and emotional excitement?","expected_answer":"no"}
+{"name":"sample_00002563","question":"Does the audio contain tone is excited?","expected_answer":"no"}
+{"name":"sample_00002563","question":"Does the audio contain excited, angry, and inability to understand the other person's behavior?","expected_answer":"no"}
+{"name":"sample_00002565","question":"Does the audio contain speaking at a fast pace?","expected_answer":"no"}
+{"name":"sample_00002565","question":"Does the audio contain seeming excited?","expected_answer":"no"}
+{"name":"sample_00002666","question":"Does the audio contain questioning tone?","expected_answer":"no"}
+{"name":"sample_00002666","question":"Does the audio contain emotional state is quite surprised?","expected_answer":"no"}
+{"name":"sample_00002682","question":"Does the audio contain voice is low?","expected_answer":"no"}
+{"name":"sample_00002684","question":"Does the audio contain tone is calm and gentle?","expected_answer":"no"}
+{"name":"sample_00002684","question":"Does the audio contain background music is soothing?","expected_answer":"no"}
+{"name":"sample_00002709","question":"Does the audio contain speech is fast-paced?","expected_answer":"no"}
+{"name":"sample_00002709","question":"Does the audio contain tone of blame and criticism?","expected_answer":"no"}
+{"name":"sample_00002758","question":"Does the audio contain low and slow tone?","expected_answer":"no"}
+{"name":"sample_00002758","question":"Does the audio contain hesitant and uncertain voice?","expected_answer":"no"}
+{"name":"sample_00002783","question":"Does the audio contain fast-paced speech?","expected_answer":"no"}
+{"name":"sample_00002783","question":"Does the audio contain caring and worried tone?","expected_answer":"no"}
+{"name":"sample_00002785","question":"Does the audio contain indeterminable emotional state?","expected_answer":"no"}
+{"name":"sample_00002789","question":"Does the audio contain tone is aggressive?","expected_answer":"no"}
+{"name":"sample_00002789","question":"Does the audio contain first sentence is in a questioning tone?","expected_answer":"no"}
+{"name":"sample_00002958","question":"Does the audio contain angry tone?","expected_answer":"no"}
+{"name":"sample_00002968","question":"Does the audio contain hesitant and reluctant speech?","expected_answer":"no"}
+{"name":"sample_00002977","question":"Does the audio contain volume is high?","expected_answer":"no"}
+{"name":"sample_00002977","question":"Does the audio contain pace is fast?","expected_answer":"no"}
+{"name":"sample_00002982","question":"Does the audio contain volume is very loud?","expected_answer":"no"}
+{"name":"sample_00002982","question":"Does the audio contain speech speed is fast?","expected_answer":"no"}
+{"name":"sample_00003001","question":"Does the audio contain tone is gentle?","expected_answer":"no"}
+{"name":"sample_00003025","question":"Does the audio contain serious tone?","expected_answer":"no"}
+{"name":"sample_00003025","question":"Does the audio contain sense of urgency and importance?","expected_answer":"no"}
+{"name":"sample_00003049","question":"Does the audio contain tone is low and conveys a heavy emotional state?","expected_answer":"no"}
+{"name":"sample_00003049","question":"Does the audio contain questioning tone at the end of the sentences?","expected_answer":"no"}
+{"name":"sample_00003058","question":"Does the audio contain tone and intonation are relatively calm?","expected_answer":"no"}
+{"name":"sample_00003058","question":"Does the audio contain consecutive use of 'this' indicates some hesitation in his speech?","expected_answer":"no"}
+{"name":"sample_00003062","question":"Does the audio contain low and there are sighs during the conversation?","expected_answer":"no"}
+{"name":"sample_00003084","question":"Does the audio contain high volume?","expected_answer":"no"}
+{"name":"sample_00003084","question":"Does the audio contain provocative tone?","expected_answer":"no"}
+{"name":"sample_00003116","question":"Does the audio contain laughter in the voice?","expected_answer":"no"}
+{"name":"sample_00003116","question":"Does the audio contain positive and optimistic tone?","expected_answer":"no"}
+{"name":"sample_00003127","question":"Does the audio contain volume is loud?","expected_answer":"no"}
+{"name":"sample_00003127","question":"Does the audio contain excited tone?","expected_answer":"no"}
+{"name":"sample_00003134","question":"Does the audio contain aggressive tone?","expected_answer":"no"}
+{"name":"sample_00003159","question":"Does the audio contain fast-paced speech?","expected_answer":"no"}
+{"name":"sample_00003159","question":"Does the audio contain aggressive tone?","expected_answer":"no"}
+{"name":"sample_00003211","question":"Does the audio contain emphasis on 'too uncivilized'?","expected_answer":"no"}
+{"name":"sample_00003211","question":"Does the audio contain angry tone?","expected_answer":"no"}
+{"name":"sample_00003238","question":"Does the audio contain voice is deep?","expected_answer":"no"}
+{"name":"sample_00003238","question":"Does the audio contain tone is calm?","expected_answer":"no"}
+{"name":"sample_00003253","question":"Does the audio contain laughter in the voice?","expected_answer":"no"}
+{"name":"sample_00003284","question":"Does the audio contain exclamation 'Ah' with a rising tone?","expected_answer":"no"}
+{"name":"sample_00003284","question":"Does the audio contain extreme surprise?","expected_answer":"no"}
+{"name":"sample_00003296","question":"Does the audio contain high volume?","expected_answer":"no"}
+{"name":"sample_00003296","question":"Does the audio contain tearful voice?","expected_answer":"no"}

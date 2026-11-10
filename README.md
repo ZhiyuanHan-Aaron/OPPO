@@ -30,6 +30,7 @@ The released metadata is stored in `affect_r1/data/`:
 - `sft_5000.jsonl`: SFT records.
 - `rl_with_extracted_clues_fixed.jsonl`: RL records with visual, audio, and reasoning clues.
 - `rl_rubric_embeddings.pt`: precomputed clue embeddings used by the Omni-Perception Reward and the evidence routing in the Omni-Perception Loss.
+- [`mep_bench/`](affect_r1/data/mep_bench/README.md): compact utilization cues and audio/visual faithfulness questions for MEP-Bench.
 
 The JSONL files reference the original media paths; video and audio files are not included. Rewrite the media root before training:
 
